@@ -1,0 +1,22 @@
+{
+  "body.glsl": "aabafbc965af111d9886fab01f6f160500c3877fb6ba764b0a92f7d70850b1eb",
+  "engine/elements.csv": "6b5f20d9068c900522c973ec3cf5b45ab78bf40749c6287608a90a7694de414b",
+  "engine/generated/accel.glsl": "59d53fda392022bea0a573115b6f474ba610d3e3fcf3467a54a49005b8da4bf3",
+  "engine/generated/build.json": "8c7448735f292470484655e06512dd7cfc8121773cbd5042b07cabacf68ed354",
+  "engine/generated/drift.glsl": "4b55380f59e4b1b97fb29afdedcf47c898a37cd80be691ca3d68dc46b2763235",
+  "engine/generated/gravity.ir": "08162ea7b2102d8457995fec777b5247d7a2d10052c0f9864f6dc83faff2bcdc",
+  "engine/generated/kick.glsl": "84a1537ca75631d4c3d433749ea36eb088f2fd0b27cf6005c66ac3b4a1e6c06b",
+  "engine/generated/material.ir": "9e3d73dc0c7ccfa17fc58237c7372b3622ccf45132e984bdc2465127dab674c3",
+  "engine/generated/programs.json": "0c50fe66976ef59ea3313b9eeb4e91c0d72c86d7c752a48025cdae3641befb72",
+  "engine/generated/sample.glsl": "c39354383638c789f55c5afbebae2836dc829d35c4785398de0dbad195ef0d8e",
+  "engine/gravity.rfrk": "d9f064b3bf5af7295941aaeb84efdfe8c52ccf15740e933b6697160e06735e56",
+  "engine/land.b64": "ed641865883bb534f69c862058406692bf204e0045fa15d50e027d3824d00aab",
+  "engine/material.rfrk": "a3fa8261a6331806e6d6551cfff4a70ebcd2ca80aead3b3681df11b358322033",
+  "index.html": "7782dc5ebd9b5485bfbc0c5220e973f4162146804b4d666d6d9315a58a86c08e",
+  "sim.js": "c47de8253db1875eed74ca8f575cb069bc63cfc56d8e9d9e1680db4447a05c71",
+  "sky.glsl": "6fb50487cf51cff7478dfb43ab6af2daf2dea5a6530bdd4edba2e4d722035dec",
+  "tools/bundle.py": "bfead2a93a1003e474b0346f0b69b1a54c115ed77e0c8c1f52cdcf8e68ecd5a6",
+  "tools/initial.py": "cd4c35d18f822964545ea5fd33185e68d239810cedbcb6450ec3c6728607248c",
+  "tools/lower.py": "89d361477714f815b1f74a53e528fedeb7d4fd2eb5604a56809662529ac405a6",
+  "view.html": "9f694d9d818bf19a77d5166ca2f0e9b7f644063a1252e7f29d2dd5348929424c"
+}

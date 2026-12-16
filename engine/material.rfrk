@@ -1,0 +1,17 @@
+# Local tangent frame. +z points toward the observer.
+func tint(n: vec3, light: vec3, base: vec3, haze: vec3) -> vec3:
+    day = max(dot(n,light),0.0)
+    rim = pow(max(1.0-n.z,0.0),2.1)
+    return base*(0.041+0.959*pow(day,0.72))+haze*rim*(0.18+0.82*day)
+
+func belts(lat: f32, high: vec3, low: vec3, turbulence: f32) -> vec3:
+    t = lat+0.023*turbulence
+    wave = 0.51+0.20*sin(t*31.0)+0.16*cos(t*55.0)+0.10*sin(t*129.0)+0.05*cos(t*330.0)
+    return high*wave+low*(1.0-wave)
+
+# Small standalone material probe in screen coordinates.
+shader sample(width: i32, height: i32):
+    uv = vec3(frag_coord.x/f32(width),frag_coord.y/f32(height),1.0)
+    n = normalize(uv)
+    base = belts(n.y,vec3(0.98,0.83,0.65),vec3(0.64,0.41,0.25),n.x)
+    out_color = tint(n,vec3(0.0,0.0,1.0),base,vec3(0.3,0.7,0.9))

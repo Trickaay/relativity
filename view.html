@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relativity · Solar System</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#020610;color:#f4f3ee;font:15px/1.5 "Segoe UI",system-ui,sans-serif;--gold:#edc795;--soft:#aeb9c9;--edge:#c0d1ed33;color-scheme:dark}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}#lines{pointer-events:none}
+button,select{font:inherit;font-size:13px;color:inherit;background:none;border:0;border-radius:8px;cursor:pointer;padding:9px 13px}
+button:hover,select:hover,button[aria-pressed=true]{background:#dce4f51c;color:white}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold)}button:disabled{opacity:.5;cursor:default}
+select{background:#131c2d}button,header,footer,nav,.flex,.face{display:flex;align-items:center;gap:9px}
+header{position:absolute;top:0;left:0;right:0;padding:24px 3.2%;justify-content:space-between;background:linear-gradient(#020712a8,transparent)}
+.brand{font-size:22px;letter-spacing:-.9px;font-weight:550;gap:11px}.brand svg{width:39px;height:39px;stroke:var(--gold)}
+.tag,.eyebrow,dt,.sub,small{font:500 11px/1.45 Consolas,monospace;text-transform:uppercase;letter-spacing:1.8px;color:var(--soft)}
+.tag{letter-spacing:1px;border-left:1px solid var(--edge);padding-left:15px;margin-left:8px}
+#map{background:#121b29bc;border:1px solid var(--edge)}
+#details{position:absolute;left:5%;top:43%;transform:translateY(-50%);width:24%;max-width:300px;text-shadow:0 2px 12px #02040a;pointer-events:none}
+.eyebrow{color:var(--gold);letter-spacing:2.3px}
+h1{font-size:clamp(44px,5.7vw,94px);font-weight:350;letter-spacing:-.052em;margin:5px 0 3px;line-height:1.16}
+#class{font-size:16px;color:#c8d3df}dl{display:grid;gap:17px;margin:33px 0 0}
+dt{letter-spacing:1.3px}dd{font-variant-numeric:tabular-nums;font-size:21px;line-height:1.3;font-weight:410;margin:1px 0}dd span{font-size:13px;color:#bac6d6}
+#rail{position:absolute;right:3%;bottom:204px;flex-direction:column;gap:5px}
+#rail button{border:1px solid var(--edge);background:#0e1625b5;font-size:20px;justify-content:center;width:36px;height:36px}
+#tray{position:absolute;bottom:0;width:100%;padding:18px 3.2% 20px;background:linear-gradient(transparent,#050912ec 31%,#040811)}
+footer{justify-content:space-between;gap:14px;margin-bottom:11px}
+#scale,#clock{font-variant-numeric:tabular-nums;color:#d9e3eb;font-size:13px}
+#scale{color:var(--soft);padding-left:7px}.controls{border:1px solid var(--edge);background:#0d1625cb;border-radius:12px;padding:5px}
+#play{width:78px;background:var(--gold);color:#17202d;justify-content:center;font-weight:600}
+#worlds{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding-top:9px;border-top:1px solid var(--edge)}
+#worlds button{flex-direction:column;gap:6px;color:#b0bfd3;position:relative;font-size:13px;min-width:63px;padding:10px 0 7px}
+#worlds button[aria-pressed=true]{background:linear-gradient(#fcd2931b,#fbd89707);color:#ffe0ae}
+#worlds button[aria-pressed=true]:before{content:'';position:absolute;top:-10px;width:90%;background:var(--gold);height:2px}
+.face{width:34px;height:34px;justify-content:center}
+.face i{width:var(--r);height:var(--r);background:radial-gradient(circle at 31% 25%,transparent 5%,#10090a21 32%,#010612dd 78%),var(--c);border-radius:50%;position:relative;box-shadow:inset 1px 1px 2px #ffffff4d}
+.sun i{background:radial-gradient(#fff9be,#ffb955 63%,#f99332);box-shadow:0 0 18px #ffb33561}
+.saturn i:after{content:'';position:absolute;width:172%;left:-45%;height:28%;top:31%;border-radius:100%;border:3px solid #c7b398;transform:rotate(-18deg);border-top-color:#cab28f50}
+#hint{position:absolute;left:50%;bottom:175px;transform:translateX(-50%);font-size:12px;color:#b2c3d5;text-align:center;pointer-events:none}
+dialog{width:min(590px,94vw);max-height:85dvh;overflow:auto;background:#0e1725;color:inherit;border:1px solid var(--edge);border-radius:18px;padding:26px}
+dialog::backdrop{background:#0008199c;backdrop-filter:blur(7px)}dialog h2{font-weight:480;font-size:26px;margin:10px 0}
+dialog p{color:#ccd8e4}dialog button{float:right;border:1px solid var(--edge)}
+summary{color:var(--gold);cursor:pointer}pre{font:12px/1.6 Consolas,monospace;overflow:auto;background:#010814;border-radius:9px;padding:14px}
+#fail{position:absolute;top:40%;left:24%;width:52%;background:#171c29;border:1px solid #a45;padding:20px;border-radius:14px}
+[hidden]{display:none!important}
+@media(max-width:900px){#worlds{display:flex;overflow-x:auto;gap:4px}#worlds button{flex:1;min-width:71px}#scale,.tag{display:none}#hint{bottom:184px;min-width:80%}#details{top:40%}header{padding:14px 3%}}
+#mass{width:100%;accent-color:var(--gold)}#apply{background:var(--gold);color:#0d1625;font-weight:600;margin-top:12px}#readout{color:var(--gold);font-size:23px}
+@media(max-width:660px){#about span{display:none}#about:after{content:"?"}header button{padding:7px;gap:4px;font-size:12px}.brand{font-size:18px;gap:6px}.brand svg{width:27px}.flex{gap:6px}#details{top:74px;width:90%;transform:none;max-width:none}h1{font-size:43px;margin:1px 0 0}#class{font-size:13px}#details dl{position:absolute;right:0;top:0;text-align:right;margin:0;gap:5px}#details dd{font-size:15px}dt{font-size:9px}#details dl div:nth-child(2){display:none}#hint{display:none}
+footer{margin-bottom:5px;flex-wrap:wrap;gap:4px}#clock{width:100%;font-size:12px}.controls{width:100%;justify-content:space-between;padding:3px;gap:0}.controls button,.controls select{font-size:12px;padding:8px}#tray{padding-bottom:9px}
+#worlds button{min-width:66px;font-size:12px}#rail{bottom:190px}#worlds{padding-top:6px}.eyebrow{font-size:10px}}
+@media(max-height:590px){dl,#hint,#class,#rail{display:none}header{padding:7px 3%}#details{top:28%}#tray{padding:3px}#worlds{padding-top:1px}.face{display:none}#worlds button{padding:5px}footer{margin-bottom:3px}}
+</style></head><body>
+<canvas id="space" aria-label="Interactive three-dimensional Solar System"></canvas><canvas id="lines"></canvas>
+<header><div class="brand flex"><svg viewBox="0 0 44 44" fill="none" stroke-width="1.65"><circle cx="22" cy="22" r="13"/><ellipse cx="22" cy="22" rx="22" ry="5" transform="rotate(-36 22 22)"/><circle cx="35" cy="9" r="2.4" fill="#edc795"/></svg>Relativity<span class="tag">Built with VisiLang</span></div>
+<nav><button id="map">System map</button><button id="experiment">Solar mass</button><button id="about" aria-label="How it works"><span>How it works</span></button></nav></header>
+<section id="details"><div class="eyebrow" id="type">Solar System</div><h1 id="name">Saturn</h1><div id="class"></div><dl>
+<div><dt id="distanceLabel">Distance to Sun</dt><dd id="range"></dd></div><div><dt id="velocityLabel">Orbital speed</dt><dd id="velocity"></dd></div><div><dt id="radiusLabel">Radius</dt><dd id="radius"></dd></div></dl></section>
+<nav id="rail"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" title="Recenter camera" aria-label="Recenter camera">⌖</button></nav>
+<div id="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select a world to travel</div>
+<div id="tray"><footer><div id="clock"></div>
+<div class="controls flex"><button id="play">Pause</button><button id="step" title="Pause and advance six hours">+6 h</button><select id="speed" aria-label="Simulation days per second"><option value=".25">6 h / sec</option><option value="1" selected>1 day / sec</option><option value="8">8 days / sec</option><option value="32">32 days / sec</option></select><button id="reset">Reset</button></div>
+<div id="scale"> </div></footer><nav id="worlds" aria-label="Select a body"></nav></div>
+<dialog id="lab"><button id="cancel">Cancel</button><small>Live experiment</small><h2>Change the Sun’s mass</h2>
+<p>The planets keep their current positions and velocities. With less gravity, can they stay on the same orbits?</p>
+<label for="mass">Solar mass &nbsp; <output id="readout">1.00 ×</output></label>
+<input id="mass" type="range" min="0.25" max="2" step="0.05" value="1">
+<p>Watch the inner planets against their original paths. This changes gravity alone. Reset restores the original system and clock.</p><button id="apply">Apply and run</button></dialog>
+<dialog id="guide"><button id="close">Close</button><small>Relativity / VisiLang</small><h2>Ten bodies, one gravity simulation</h2>
+<p>Every six simulated hours the GPU updates ten positions and velocities. Every mass attracts every other mass. The Solar System starts from approximate J2000 orbital elements, with an illustrative circular Moon orbit.</p>
+<p>Drag to orbit the selected body, pinch or scroll to zoom, and choose System map to compare orbits. The map enlarges bodies and compresses orbital distances. Its curves show initial orbits. The Moon travels close to Earth and has its own shortcut below. Use Space to pause, arrows to travel and M to toggle the map.</p>
+<p>Numbers use the physical simulation. Distances and speeds are relative to the Sun, except for the Moon’s Earth-relative measurements. Rotation, textures and atmospheric effects are illustrative. This simplified model is for exploration.</p>
+<p id="renderer"></p>
+<details><summary>Read the VisiLang gravity kernels</summary><pre id="code"></pre></details></dialog>
+<div id="fail" role="alert" hidden></div>
+<script>
+'use strict'
+const D=__STATE__;
+__SIM__
+</script></body></html>

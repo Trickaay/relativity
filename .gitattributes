@@ -1,0 +1,12 @@
+/.gitattributes text eol=lf
+/.gitignore text eol=lf
+/*.md text eol=lf
+/*.html text eol=lf
+/*.js text eol=lf
+/*.glsl text eol=lf
+/*.json text eol=lf
+/engine/** text eol=lf
+/engine/gravity.rfrk -text whitespace=cr-at-eol
+/tools/** text eol=lf
+/qualification/** text eol=lf
+/qualification/*.png binary
