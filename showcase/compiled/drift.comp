@@ -1,0 +1,18 @@
+#version 450
+
+layout(local_size_x = 64) in;
+
+layout(set = 1, binding = 0, std430) buffer Bodies { vec4 bodies[]; };
+layout(set = 0, binding = 0, std430) readonly buffer Vel { vec4 vel[]; };
+
+layout(set = 2, binding = 0, std140) uniform UBO {
+    int n;
+    float dt;
+} ubo;
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= uint(ubo.n)) return;
+    vec3 p = (bodies[i].xyz + (vel[i].xyz * ubo.dt));
+    bodies[i] = vec4(p.x, p.y, p.z, bodies[i].w);
+}

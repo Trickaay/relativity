@@ -1,0 +1,15 @@
+#version 450
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+layout(set = 0, binding = 0, std430) buffer PhaseBuffer { float phase[]; };
+layout(set = 0, binding = 1, std430) buffer WaveBuffer { float wave_y[]; };
+layout(set = 1, binding = 0, std140) uniform Params {
+    int n;
+    float time;
+    float speed;
+    float amplitude;
+} params;
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= uint(params.n)) return;
+    wave_y[i] = sin(phase[i] * params.speed + params.time) * params.amplitude;
+}

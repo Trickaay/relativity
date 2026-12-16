@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 src/relativity_kernel_dsl/_build/
 .DS_Store
+.venv/

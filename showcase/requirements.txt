@@ -1,0 +1,6 @@
+# Running the sandbox (the compiled SPIR-V is committed; no shader toolchain needed).
+numpy>=1.26
+pygame-ce>=2.5
+PySDL3>=0.9          # tested with 0.9.12b1 and SDL 3.4.20 on Windows / Vulkan
+# Rebuilding compiled/ additionally needs glslang and the VisiLang runtime source
+# (relativity-runtime 0.1.0a18); see showcase/README.md.

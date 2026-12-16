@@ -1,0 +1,87 @@
+{
+  "accel": {
+    "dispatch_param": "n",
+    "name": "accel",
+    "readonly_storage_buffers": [
+      "bodies"
+    ],
+    "readwrite_storage_buffers": [
+      "acc"
+    ],
+    "threadcount": [
+      64,
+      1,
+      1
+    ],
+    "uniform_fields": [
+      [
+        "n",
+        "i32"
+      ],
+      [
+        "eps2",
+        "f32"
+      ],
+      [
+        "g",
+        "f32"
+      ]
+    ],
+    "uniform_format": "<iff",
+    "uniform_size": 16
+  },
+  "drift": {
+    "dispatch_param": "n",
+    "name": "drift",
+    "readonly_storage_buffers": [
+      "vel"
+    ],
+    "readwrite_storage_buffers": [
+      "bodies"
+    ],
+    "threadcount": [
+      64,
+      1,
+      1
+    ],
+    "uniform_fields": [
+      [
+        "n",
+        "i32"
+      ],
+      [
+        "dt",
+        "f32"
+      ]
+    ],
+    "uniform_format": "<if",
+    "uniform_size": 16
+  },
+  "kick": {
+    "dispatch_param": "n",
+    "name": "kick",
+    "readonly_storage_buffers": [
+      "acc"
+    ],
+    "readwrite_storage_buffers": [
+      "vel"
+    ],
+    "threadcount": [
+      64,
+      1,
+      1
+    ],
+    "uniform_fields": [
+      [
+        "n",
+        "i32"
+      ],
+      [
+        "dt",
+        "f32"
+      ]
+    ],
+    "uniform_format": "<if",
+    "uniform_size": 16
+  }
+}

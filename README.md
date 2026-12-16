@@ -4,13 +4,35 @@ A small, from-scratch compiler for a tiny Python-like kernel DSL, targeting SDL3
 
 This repo is a focused, curated subset of a larger personal project (a physics-simulation engine) — just the pieces relevant to that one idea, so it's easy to read end to end.
 
+## New: the gravity sandbox showcase
+
+![Two galaxies colliding in the Relativity gravity sandbox](showcase/media/collision.jpg)
+
+[`showcase/`](showcase/README.md) is an interactive Newtonian N-body sandbox:
+colliding galaxies, a black-hole binary, planets in a debris disk and a cosmic
+web, with up to 64k bodies. Its physics is written in this repo's `.rfrk` DSL,
+compiled to SPIR-V by the VisiLang/Relativity compiler (relativity-runtime
+0.1.0a18, a separate runtime that is not part of this repository), and run on
+SDL3_GPU under a pygame-ce window. The black holes' lensing is a screen-space
+visual effect, not general relativity. A built-in audit checks a 128-body sample
+of the running kernel against a VisiLang TensorIR program and a float64
+reference (it needs that runtime too).
+
+**Windows / Vulkan only so far.** It ships SPIR-V; macOS/Metal builds of its
+shaders have not been made or tested.
+
+```
+pip install -r showcase/requirements.txt
+python showcase/run.py
+```
+
 ## The problem
 
 pygame has no access to modern GPU compute/shader pipelines today — everything goes through its legacy 2D surface/blit API. SDL3 (which pygame-ce is migrating to) introduces a real cross-platform GPU API with compute and graphics shaders, but there's currently no path for a pygame program to use it without dropping down to raw `ctypes`/SDL3 C-API calls by hand.
 
 ## The approach
 
-`src/relativity_kernel_dsl` parses a small `.rfrk` DSL — Taichi-style ergonomics (`for i in range(n):` inside a `kernel` automatically becomes parallel GPU dispatch; array/"field" references never need a manual binding number in source) — compiles it to real GLSL, then through `glslangValidator` → `spirv-cross` → SDL3's GPU API (Metal on macOS; SDL3 also supports Vulkan/D3D12, not yet tested here).
+`src/relativity_kernel_dsl` parses a small `.rfrk` DSL — Taichi-style ergonomics (`for i in range(n):` inside a `kernel` automatically becomes parallel GPU dispatch; array/"field" references never need a manual binding number in source) — compiles it to real GLSL, then through `glslangValidator` → `spirv-cross` → SDL3's GPU API (Metal on macOS; SDL3 also supports Vulkan/D3D12, not yet tested for these examples — the `showcase/` sandbox above is the exception, tested on Windows/Vulkan with SPIR-V and its own build path).
 
 It deliberately does **not** depend on Taichi (or any other heavy runtime) at runtime — keeping the dependency footprint small enough to be realistic for pygame-ce to actually take on. The entire subsystem needs only `numpy`, `pygame-ce`/`PySDL3`, and the two external CLI tools above.
 
@@ -50,7 +72,7 @@ Controls: left-drag to orbit the camera (BVH demo only), scroll to zoom, esc to 
 
 ## Honest limitations
 
-- Only tested on macOS/Metal so far — not Vulkan or D3D12.
+- The three examples above are only tested on macOS/Metal — not Vulkan or D3D12. (The gravity sandbox in `showcase/` is the reverse: Windows/Vulkan only.)
 - The BVH demo's scope is capped at ≤256 primitives (a single-workgroup radix sort, a deliberate simplification, not a hard architectural limit).
 - Primary-ray visibility only — no shadows, reflections, or multi-bounce GI yet.
 - Needs a real windowing-system connection; no headless/CI support.

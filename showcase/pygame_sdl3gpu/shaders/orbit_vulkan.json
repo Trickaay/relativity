@@ -1,0 +1,39 @@
+{
+  "format": "SPIRV",
+  "entrypoint": "main",
+  "threadcount": [
+    64,
+    1,
+    1
+  ],
+  "readonly_storage_buffers": [],
+  "readwrite_storage_buffers": [
+    {
+      "name": "PositionBuffer",
+      "set": 1,
+      "binding": 0,
+      "slot": 0
+    },
+    {
+      "name": "VelocityBuffer",
+      "set": 1,
+      "binding": 1,
+      "slot": 1
+    }
+  ],
+  "uniform_buffers": [
+    {
+      "name": "Params",
+      "set": 2,
+      "binding": 0,
+      "slot": 0,
+      "size": 16,
+      "fields": [
+        "float32 dt",
+        "float32 strength",
+        "float32 softening",
+        "uint32 n"
+      ]
+    }
+  ]
+}
