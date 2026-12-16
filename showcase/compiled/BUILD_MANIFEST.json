@@ -1,0 +1,35 @@
+{
+  "compiler": {
+    "component_digest": "4fcf1c1bbb444f69c3388c8613a99f1f77db5f2c9215be74beb999b828cbab02",
+    "package": "relativity-runtime (VisiLang)",
+    "version": "0.1.0a18"
+  },
+  "glslang": "Glslang Version: 11:16.7.0",
+  "inputs": {
+    "kernels/gravity.rfrk": "d9f064b3bf5af7295941aaeb84efdfe8c52ccf15740e933b6697160e06735e56",
+    "shaders/blur.frag": "45dd87e084f318b8df79155bc122cf2268fa46c961030d256dbe4c7d305a204d",
+    "shaders/bright.frag": "a208b1a4b25e25b849b84e7c979c4721ca87ce8c2852a116c49875dc24007d02",
+    "shaders/composite.frag": "9717b69235ba2c4c779f90dd6ec26e76c52a1d856235f7ace4eb632f28d76548",
+    "shaders/fade.frag": "788740ed9337ea82e5d631915bdd4fc76dbfff46ade71e45035eae5b6848b220",
+    "shaders/fullscreen.vert": "499bd198e334abce5d0df65390acf15233d312c2432e914495630fc104717ade",
+    "shaders/stars.frag": "99d95456ade5ceab0d3d65c734679cd6c02d6dc17d304f770ce60e772536352c",
+    "shaders/stars.vert": "4afdc3951d6722e5bb034be92b32a03cec94d0c80eff01c0567a67f34972c1bc"
+  },
+  "outputs": {
+    "accel.comp": "b75f790696b75cba9b1ff46abfdb7e56c2c26ff88f158ea4d6d0800f164677ff",
+    "accel.spv": "bfc17266723b3297e26dbe359a59f6f7f8d4dae247637b3878a86efec59e3232",
+    "blur_frag.spv": "255d74de3b6767956c87131e72a062faa5003641c30eb9233d605fc6ac0bbd94",
+    "bright_frag.spv": "1a19506d8a73c4f12ee253cbe96e72584daa1a329d5d5cf692f6a107d2f6fd8d",
+    "composite_frag.spv": "3d915783224c596c28597329054cad112e007fb1acca15916608548a024fe0f2",
+    "drift.comp": "e91aba9fcad316138a6c0019c73373db0c49c4a63e971effd7842c664ba0be93",
+    "drift.spv": "d148889ae6c9bad568272c37f095edf7c9aa267cb5e08154217219f9f7658fd0",
+    "fade_frag.spv": "41be1e1a92e88b284d785bf2d8ad8951eadb2118945cd97f3e4d09c7e9349b05",
+    "fullscreen_vert.spv": "e8dbe34c094d13309c7ad573c25ed2d32741a84c90a1ca968cc8d8ba2f16396d",
+    "kernels.json": "eca1f37a2f1b7320d6469a1e39165dc229e78709c7ee1172484dc67c04f53d05",
+    "kick.comp": "d357fb15afa4ab95a19df4d79f2e63162599855ae9028938d785db988a25de60",
+    "kick.spv": "c2a42accafb2bdd74693a59750672b82e0ba234237d6bd420e4492caf9631d9c",
+    "stars_frag.spv": "5b6b7324bdf663ec7e07387377812b47a1a9fc0403d7355cad5bf22a0a8294c9",
+    "stars_vert.spv": "1fd0ad79ebd49cedfe9ef9ed48dc40f103caad92c7c31bb499ba60d134b0c261"
+  },
+  "schema": "relativity-showcase/build-manifest-v1"
+}

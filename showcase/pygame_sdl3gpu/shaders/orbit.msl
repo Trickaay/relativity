@@ -1,0 +1,43 @@
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct Params
+{
+    float dt;
+    float strength;
+    float softening;
+    uint n;
+};
+
+struct PositionBuffer
+{
+    float4 pos[1];
+};
+
+struct VelocityBuffer
+{
+    float4 vel[1];
+};
+
+constant uint3 gl_WorkGroupSize [[maybe_unused]] = uint3(64u, 1u, 1u);
+
+kernel void main0(constant Params& params [[buffer(0)]], device PositionBuffer& _38 [[buffer(1)]], device VelocityBuffer& _49 [[buffer(2)]], uint3 gl_GlobalInvocationID [[thread_position_in_grid]])
+{
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= params.n)
+    {
+        return;
+    }
+    float3 p = _38.pos[i].xyz;
+    float3 v = _49.vel[i].xyz;
+    float r2 = dot(p, p) + params.softening;
+    float invr = rsqrt(r2);
+    float3 a = (((p * (-params.strength)) * invr) * invr) * invr;
+    v += (a * params.dt);
+    p += (v * params.dt);
+    _38.pos[i] = float4(p, ((device float*)&_38.pos[i])[3u]);
+    _49.vel[i] = float4(v, ((device float*)&_49.vel[i])[3u]);
+}
+
