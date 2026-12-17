@@ -122,7 +122,7 @@ const keys=new Set()
 let atlas=0,journey=null,flight=null,saved=null,experiment=null,shadow=null
 let camera=null,heading=0,aim=0,goal=1,mapZoom=1,airOn=true
 function resize(){
- dpr=Math.min(1.75,devicePixelRatio,Math.sqrt(2200000/(innerWidth*innerHeight)))
+ dpr=Math.min(1.75,devicePixelRatio,Math.sqrt(1800000/(innerWidth*innerHeight)))
  W=space.width=$('lines').width=Math.round(innerWidth*dpr)
  H=space.height=$('lines').height=Math.round(innerHeight*dpr)
  if(!flight){
