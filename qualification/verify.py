@@ -23,7 +23,7 @@ def verify():
     release = read('../RELEASE.json')
     for path, expected in release.items():
         check(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == expected, path)
-    browser = read('reconstruction/result.json')
+    browser = read('release/result.json')
     check(browser['html'] == release['index.html'], 'tested page')
     check(browser['massTest'] and not browser['errors'] and not browser['external'], 'browser')
     generated = read('../engine/generated/build.json')
@@ -53,8 +53,8 @@ def verify():
     peak = max(abs(v['energy'] / year['initial']['energy'] - 1) for v in samples)
     check(peak == year['peak'] == browser['yearPeak'] and peak < .001, 'energy')
     check(all(.95 < v['earth'] < 1.05 and .002 < v['moon'] < .0032 for v in samples), 'range')
-    lighting = read('reconstruction/lighting.json')
-    play = read('reconstruction/checks.json')
+    lighting = read('release/lighting.json')
+    play = read('release/checks.json')
     check(lighting['html'] == play['html'] == browser['html'], 'candidate')
     check(lighting['lighting'] == play['interaction'] == 'PASS', 'browser tests')
     check(lighting['maxDelta'] < .0001 and lighting['rejected'], 'discs')
@@ -73,8 +73,8 @@ def verify():
         check(row['i'] == mission['nearest'] == ranges.index(min(ranges)), 'closest sample')
         check(abs(row['range'] - min(ranges)) < 1e-7, 'range')
         check(abs(row['maxError'] - src['craft']['midpointMaxKm']) < 1e-7, 'interpolation')
-    branch = read('reconstruction/results.json')
-    offline = read('reconstruction/offline.json')
+    branch = read('release/results.json')
+    offline = read('release/offline.json')
     check(branch['projectPath'] and offline['projectPath'] is False, 'hosting')
     check(dict(offline, projectPath=True) == branch and branch['html'] == browser['html'], 'replay')
     check(all(branch[k] for k in ['pass','exact','blind','grazing','last','gap','vacuum']), 'branch')
@@ -89,7 +89,13 @@ def verify():
         m=at(mission['moon'], i*120)
         relative=[a-b for a,b in zip(mission['orion'][i], m)]
         check(math.dist(v[:3],relative)<.001, 'lunar frame')
-    print('Verified', len(release), 'build files, gravity, lighting, four encounters and takeover receipts')
+    from check_release import verify_release
+    verify_release(browser['html'])
+    from compare_flight import validate
+    coast = validate(branch)
+    comparison = read('release/comparison.json')
+    check(comparison.pop('mutationRejected') and coast == comparison, 'coasts')
+    print('Verified', len(release), 'build files, gravity, lighting, four encounters, takeover, flight, gallery and pipeline receipts')
 
 
 if __name__ == '__main__':

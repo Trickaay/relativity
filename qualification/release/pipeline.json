@@ -1,0 +1,407 @@
+{
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 Ti (0x00002182) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "screen": "WebGL 2 · 1360 × 860 · Gallery",
+  "compiler": {
+    "files": {
+      "accel.glsl": "59d53fda392022bea0a573115b6f474ba610d3e3fcf3467a54a49005b8da4bf3",
+      "drift.glsl": "4b55380f59e4b1b97fb29afdedcf47c898a37cd80be691ca3d68dc46b2763235",
+      "flight_force.glsl": "2a703d988d26f9db8ec7a7da261b5acae7025fb3a75ff5cf10d0bd337c45c719",
+      "force.js": "ed077295c39ab134e43d5a1f876d8555c9ccb62c4e192e05735990bf232705ae",
+      "gravity.ir": "08162ea7b2102d8457995fec777b5247d7a2d10052c0f9864f6dc83faff2bcdc",
+      "gravity.rfrk": "d9f064b3bf5af7295941aaeb84efdfe8c52ccf15740e933b6697160e06735e56",
+      "kick.glsl": "84a1537ca75631d4c3d433749ea36eb088f2fd0b27cf6005c66ac3b4a1e6c06b",
+      "material.ir": "d9ad747c9ac6fae2ee10b8116ad60c357c2fa3ccda5eeb5b3e424157e53f762d",
+      "material.rfrk": "786e5a104c7134a97ce1985c3dc5aef77e0a630ca80c5dae80249d5b1edb81fd",
+      "orion.ir": "c85ea04d012e4e830b1e2813c10455aa3298c0db80b35785e5269c0621aacbef",
+      "orion.rfrk": "44d4ca428ad90315bc7ec324836f32356d83e797ca4f8881182e6b2ccbc14698",
+      "programs.json": "470366e4831b59f99c411cc09631fd206138dc7efe4905b2952a64e62f4a04c7",
+      "sample.glsl": "8d4eba1e8c1dc1abcc849ce11c7749e2eca6ae7f18d20983ff44fe1b3d1b24c8"
+    },
+    "revision": "6caadd8836c5f7023b4ebb05490528a9b4d156d0",
+    "sdk_sha256": "fbf5882194fa78a95c99ef093afd1d0c8a1f2e2a417e903bf0c5c414f0a2df62"
+  },
+  "programs": {
+    "accel": {
+      "status": "Linked · both sources match build",
+      "hashes": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "088a9972e194e178cef72584ed1ecbd4d7280f190338a7d3e0e0e0a0fb279edd"
+      ],
+      "expected": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "088a9972e194e178cef72584ed1ecbd4d7280f190338a7d3e0e0e0a0fb279edd"
+      ],
+      "uniforms": [
+        "n",
+        "eps2",
+        "g",
+        "bodies"
+      ],
+      "draws": 6
+    },
+    "kick": {
+      "status": "Linked · both sources match build",
+      "hashes": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "66ce69dce770c70d6eae91137ae3acc046377aa0da9d6c7908fb8184b5f723ee"
+      ],
+      "expected": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "66ce69dce770c70d6eae91137ae3acc046377aa0da9d6c7908fb8184b5f723ee"
+      ],
+      "uniforms": [
+        "n",
+        "dt",
+        "vel",
+        "acc"
+      ],
+      "draws": 8
+    },
+    "drift": {
+      "status": "Linked · both sources match build",
+      "hashes": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "3c422672593ef4c1c0485f69e26e257f45a8622708942d3e8bc499e64e8caec9"
+      ],
+      "expected": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "3c422672593ef4c1c0485f69e26e257f45a8622708942d3e8bc499e64e8caec9"
+      ],
+      "uniforms": [
+        "n",
+        "dt",
+        "bodies",
+        "vel"
+      ],
+      "draws": 4
+    },
+    "sky": {
+      "status": "Linked · both sources match build",
+      "hashes": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "f72662355365e98075f5b862d82ba25833592209c3b832460e68603efdd565b4"
+      ],
+      "expected": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "f72662355365e98075f5b862d82ba25833592209c3b832460e68603efdd565b4"
+      ],
+      "uniforms": [
+        "travel",
+        "size",
+        "look",
+        "axes",
+        "focal",
+        "center"
+      ],
+      "draws": 909
+    },
+    "body": {
+      "status": "Linked · both sources match build",
+      "hashes": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "a2d71682fb34b87a8634f9dcfd2b2a9ce58409bef4dbff19ae440e0ea4e0943c"
+      ],
+      "expected": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "a2d71682fb34b87a8634f9dcfd2b2a9ce58409bef4dbff19ae440e0ea4e0943c"
+      ],
+      "uniforms": [
+        "id",
+        "travel",
+        "center",
+        "toWorld",
+        "pole",
+        "opacityScale",
+        "focal",
+        "angle",
+        "auScale",
+        "solarRadius",
+        "blockRadius",
+        "air",
+        "relief",
+        "observer",
+        "star",
+        "blocker",
+        "rayFrame",
+        "land"
+      ],
+      "draws": 869
+    },
+    "disk": {
+      "status": "Linked · both sources match build",
+      "hashes": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "970efd36e15136855f57c2087e5717bcd0ecf84d7f82eab7e6de652a8fe161ec"
+      ],
+      "expected": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "970efd36e15136855f57c2087e5717bcd0ecf84d7f82eab7e6de652a8fe161ec"
+      ],
+      "uniforms": [
+        "size",
+        "time",
+        "tilt",
+        "temperature",
+        "zoom"
+      ],
+      "draws": 6
+    },
+    "dynamics": {
+      "status": "Linked · both sources match build",
+      "hashes": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "3a99ead9b002c0b34bc3faa05f79f2f7cd148c26ddaefe22e5513becbd609cbf"
+      ],
+      "expected": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "3a99ead9b002c0b34bc3faa05f79f2f7cd148c26ddaefe22e5513becbd609cbf"
+      ],
+      "uniforms": [
+        "n",
+        "mode",
+        "tick",
+        "seed",
+        "points",
+        "speed",
+        "fieldBank"
+      ],
+      "draws": 157
+    },
+    "sprites": {
+      "status": "Linked · both sources match build",
+      "hashes": [
+        "834c9fe75031828ca66671db944b1e7a85b48ebd3822ee44ffe1f0353097019d",
+        "ef9a21fdfa783811859b13cecafd8566da8b578d84684b3ce65adc18df60d145"
+      ],
+      "expected": [
+        "834c9fe75031828ca66671db944b1e7a85b48ebd3822ee44ffe1f0353097019d",
+        "ef9a21fdfa783811859b13cecafd8566da8b578d84684b3ce65adc18df60d145"
+      ],
+      "uniforms": [
+        "camera",
+        "style",
+        "viewport",
+        "extra",
+        "points",
+        "speed"
+      ],
+      "draws": 110
+    },
+    "develop": {
+      "status": "Linked · both sources match build",
+      "hashes": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "dc8b78856971402a523e9de538ecb03c908669f914051b3a26271aa983282779"
+      ],
+      "expected": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "dc8b78856971402a523e9de538ecb03c908669f914051b3a26271aa983282779"
+      ],
+      "uniforms": [
+        "size",
+        "fade",
+        "imageBank"
+      ],
+      "draws": 180
+    },
+    "particle3d": {
+      "status": "Linked · both sources match build",
+      "hashes": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "c32862fa9c3d99caa1212900ab7be71e669c8096e4a0872595e33f2fc3dae117"
+      ],
+      "expected": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "c32862fa9c3d99caa1212900ab7be71e669c8096e4a0872595e33f2fc3dae117"
+      ],
+      "uniforms": [
+        "n",
+        "points",
+        "speed",
+        "fieldBank"
+      ],
+      "draws": 11
+    },
+    "lenia": {
+      "status": "Linked · both sources match build",
+      "hashes": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "670916d80db302b4d1f427d42f954365d48e776a025d3a65d9d9d53d6d18715e"
+      ],
+      "expected": [
+        "bae7571575841a85eaf9ea1b44f9e2b91a1e4431046921ae4c56fe95c0a51f9e",
+        "670916d80db302b4d1f427d42f954365d48e776a025d3a65d9d9d53d6d18715e"
+      ],
+      "uniforms": [
+        "n",
+        "points",
+        "speed",
+        "fieldBank"
+      ],
+      "draws": 11
+    }
+  },
+  "gravitySampleScope": "Latest sandbox readback, excluding flight preview",
+  "readbacks": 27,
+  "gravityPasses": [
+    "kick",
+    "drift",
+    "accel",
+    "kick"
+  ],
+  "gravitySample": {
+    "passed": true,
+    "limit": 0.000002,
+    "peak": 5.652861962161457e-11,
+    "worst": 13,
+    "step": 0,
+    "g": 0.0002959122066386044,
+    "eps2": 9.999999960041972e-13,
+    "bodies": [
+      -0.007135544437915087,
+      -0.002795594045892358,
+      0.0002061214327113703,
+      1,
+      -0.13722416758537292,
+      -0.45008793473243713,
+      -0.02439269796013832,
+      1.6601208585598215e-7,
+      -0.7254518866539001,
+      -0.03550225496292114,
+      0.0412217453122139,
+      0.0000024478383693349315,
+      -0.1843380182981491,
+      0.964418888092041,
+      0.0002058629906969145,
+      0.000003003489609909593,
+      1.383532166481018,
+      -0.016186658293008804,
+      -0.03425513952970505,
+      3.227156071261561e-7,
+      3.991185426712036,
+      2.942915201187134,
+      -0.10151169449090958,
+      0.0009547919034957886,
+      6.407649040222168,
+      6.542871952056885,
+      -0.36894065141677856,
+      0.00028588567511178553,
+      14.418330192565918,
+      -13.74044132232666,
+      -0.23782700300216675,
+      0.00004366249777376652,
+      16.797626495361328,
+      -24.995506286621094,
+      0.12760932743549347,
+      0.00005151383811607957,
+      -0.18176846206188202,
+      0.964418888092041,
+      0.0002058629906969145,
+      3.694303174484048e-8
+    ],
+    "gpu": [
+      8.379154259330335e-9,
+      8.106557203291231e-9,
+      -2.088728495719394e-10,
+      -6.935125185236757e-8,
+      0.00037925061769783497,
+      0.00130398606415838,
+      0.00007171214383561164,
+      -0.0006344231660477817,
+      0.0005689482786692679,
+      0.00002591115298855584,
+      -0.00003248656139476225,
+      -0.0004109196597710252,
+      0.00005681979382643476,
+      -0.0003010245563928038,
+      -2.4009502719302134e-10,
+      -0.0003010109066963196,
+      -0.00015283421089407057,
+      0.000001486489168200933,
+      0.000003787246669162414,
+      -0.00021279302018228918,
+      -0.00000965088838711381,
+      -0.000007108337740646675,
+      2.453078877806547e-7,
+      -0.000059592959587462246,
+      -0.000002468171487635118,
+      -0.0000025224908313248307,
+      1.4247763147068326e-7,
+      -0.000032327712688129395,
+      -5.403326781561191e-7,
+      5.14832947828836e-7,
+      8.916549276705155e-9,
+      -0.000014873423424432985,
+      -1.8220154629489116e-7,
+      2.711664421894966e-7,
+      -1.386531112146372e-9,
+      -0.000009838243386184331,
+      -0.00008016784704523161,
+      -0.0003014472022186965,
+      -2.405210475231456e-10,
+      -0.0003014933317899704
+    ],
+    "cpu": [
+      8.379155970207504e-9,
+      8.106557795246956e-9,
+      -2.0887291622897538e-10,
+      -6.935125241345184e-8,
+      0.0003792506421049106,
+      0.0013039860593929576,
+      0.00007171215467600611,
+      -0.0006344231727853572,
+      0.0005689483183004652,
+      0.00002591115088768053,
+      -0.00003248656231826368,
+      -0.00041091965647898146,
+      0.000056819781273114216,
+      -0.00030102449986418417,
+      -2.400950271179988e-10,
+      -0.0003010108847712456,
+      -0.00015283424626509325,
+      0.0000014864890653588134,
+      0.0000037872470132244287,
+      -0.00021279302517445718,
+      -0.000009650888923097227,
+      -0.0000071083391895440755,
+      2.453079063044861e-7,
+      -0.00005959295511134975,
+      -0.0000024681715260723224,
+      -0.0000025224906823486623,
+      1.4247763829014846e-7,
+      -0.00003232771415571581,
+      -5.403327147593334e-7,
+      5.148330604786411e-7,
+      8.916548867444173e-9,
+      -0.000014873422700034663,
+      -1.8220156174285001e-7,
+      2.711664923996783e-7,
+      -1.3865311131103004e-9,
+      -0.000009838243066332781,
+      -0.00008016786937842406,
+      -0.0003014471806827694,
+      -2.405211011193015e-10,
+      -0.000301493333187447
+    ]
+  },
+  "preview": {
+    "seconds": 13.826199999999965,
+    "target": "Earth",
+    "positionKm": [
+      -27559406.18504121,
+      30796.66760414198,
+      -144259675.9812257
+    ],
+    "mode": "matched",
+    "velocityKmS": [
+      -29.777172939380048,
+      -0.00016185475379617938,
+      5.504123725137945
+    ]
+  },
+  "gallery": {
+    "mode": 9,
+    "tick": 23,
+    "seed": 44
+  }
+}

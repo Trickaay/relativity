@@ -12,3 +12,6 @@
 /qualification/*.png binary
 /qualification/exploration/*.png binary
 /qualification/reconstruction/*.png binary
+/qualification/release/*.png binary
+/gallery/* -text whitespace=cr-at-eol
+/flight.css text eol=lf

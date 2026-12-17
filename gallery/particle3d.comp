@@ -1,0 +1,46 @@
+#version 450
+
+layout(local_size_x = 64) in;
+
+layout(std430, set = 0, binding = 0) readonly buffer Positions { vec4 positions[]; };
+layout(std430, set = 0, binding = 1) readonly buffer Laws { vec4 laws[]; };
+layout(std430, set = 0, binding = 2) readonly buffer Velocities { vec4 velocities[]; };
+layout(std430, set = 1, binding = 0) buffer Posout { vec4 posout[]; };
+layout(std430, set = 1, binding = 1) buffer Velout { vec4 velout[]; };
+
+layout(set = 2, binding = 0) uniform UBO {
+    uint n;
+    uint kinds;
+    float extent;
+    float gain;
+    float friction;
+    float repel;
+    float dt;
+} ubo;
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= uint(ubo.n)) return;
+    vec4 pos = positions[i];
+    vec3 total = vec3(0.0);
+    for (int j = 0; j < int(ubo.n); j++) {
+        vec3 delta = vec3((positions[j].xyz - pos.xyz));
+        delta = (delta - ((ubo.extent * sign(delta)) * ceil(max(((abs(delta) / ubo.extent) - vec3(0.5)), vec3(0.0)))));
+        float r = length(delta);
+        vec4 law = laws[((uint(pos.w) * ubo.kinds) + uint(positions[j].w))];
+        if ((r > 0.0)) {
+            if ((r < law.z)) {
+                float strength = (law.x * (1.0 - abs((((2.0 * (r - law.y)) / (law.z - law.y)) - 1.0))));
+                if ((r < law.y)) {
+                    strength = (((r / law.y) - 1.0) * ubo.repel);
+                }
+                total = (total + (delta * (strength / r)));
+            }
+        }
+    }
+    vec3 vel = vec3(((velocities[i].xyz + (total * ubo.gain)) * (1.0 - ubo.friction)));
+    vec3 moved = vec3((pos.xyz + (vel * ubo.dt)));
+    moved = (moved - (ubo.extent * floor((moved / ubo.extent))));
+    posout[i] = vec4(moved, pos.w);
+    velout[i] = vec4(vel, 0.0);
+}

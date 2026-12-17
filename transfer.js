@@ -109,7 +109,7 @@ function scenario(t,impulse,hours){
 function sampleForce(state,t){
  if(!forceGPU){
   const target=texture(null)
-  forceGPU={p:program(D.kernels.flight_force),target,fbo:gl.createFramebuffer()}
+  forceGPU={p:program(D.kernels.flight_force,'flight_force'),target,fbo:gl.createFramebuffer()}
  }
  const {p,target,fbo}=forceGPU
  const saved=gl.getParameter(gl.FRAMEBUFFER_BINDING),viewport=gl.getParameter(gl.VIEWPORT)
@@ -118,9 +118,9 @@ function sampleForce(state,t){
  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Acceleration target unavailable')
  gl.viewport(0,0,1,1);gl.useProgram(p);gl.disable(gl.BLEND);gl.disable(gl.SCISSOR_TEST)
  for(const [k,v] of Object.entries({r:state.slice(0,3),moon:moonAt(t),sun:sunAt(t),mu:MU}))gl.uniform3fv(loc(p,k),v)
- gl.drawArrays(gl.TRIANGLES,0,3)
+ triangle('flight_force')
  const pixels=new Float32Array(4)
- gl.readPixels(0,0,1,1,gl.RGBA,gl.FLOAT,pixels)
+ diag.readbacks++;gl.readPixels(0,0,1,1,gl.RGBA,gl.FLOAT,pixels)
  gl.bindFramebuffer(gl.FRAMEBUFFER,saved);gl.viewport(...viewport)
  if(gl.getError()||pixels[3]!==1||!pixels.every(Number.isFinite))throw Error('Acceleration readback')
  return Array.from(pixels.slice(0,3))
