@@ -1,0 +1,69 @@
+{
+  "archive": "b39cae34f7b29a79ad80f4b4f0b2aec351152e00f339aba6c1bc76a1e1c99c83",
+  "commit": "b5e038aea1ae03f76e20464820b182c0a0c8f367",
+  "html": "4e78175ee048f7396d0956e07419a9fa244056688307fe154f7d07a8e41f3d40",
+  "nativeGravity": [
+    "prime",
+    "half",
+    "drift",
+    "refresh",
+    "step1",
+    "step8",
+    "step64"
+  ],
+  "sample": {
+    "spv": "9c2f976e60ae3bb36d0e54637d82072ba5a3ccfc09aabd59b69aa7d70f008325",
+    "count": 512,
+    "maxError": 5.187788086891132e-07
+  },
+  "flight_force": {
+    "spv": "3a680633cabe5e0604ca6595aa212aa0501327d1ee8abf345078ac9d48d7ce61",
+    "count": 11,
+    "maxError": 1.5700007161598786e-06
+  },
+  "safari": {
+    "file": "PASS_BOUNDED",
+    "browser": "PASS_BOUNDED",
+    "lighting": "PASS_BOUNDED",
+    "exploration": "PASS_BOUNDED",
+    "takeover": "PASS_BOUNDED",
+    "freeflight": "PASS_BOUNDED"
+  },
+  "states": "e7b8e9bebba98446396b9dca4ae83a90d54c291ee358c40f058290d836f26b99",
+  "year": "0573310a3e15df105f27f33568c6a1bf6d96fbcdcd785861f5d2524495a9f6f6",
+  "values": 840,
+  "differentWords": 93,
+  "first": {
+    "stage": "prime",
+    "bank": 2,
+    "passed": true,
+    "limit": 2e-06,
+    "peak": 5.652861956740446e-11,
+    "different": [
+      14,
+      16,
+      17,
+      18,
+      19,
+      36
+    ],
+    "first": [
+      14,
+      "60fe83af",
+      "5ffe83af"
+    ]
+  },
+  "programs": [
+    "accel",
+    "kick",
+    "drift",
+    "sky",
+    "body",
+    "disk",
+    "dynamics",
+    "sprites",
+    "develop",
+    "particle3d",
+    "lenia"
+  ]
+}

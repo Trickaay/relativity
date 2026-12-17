@@ -15,3 +15,6 @@
 /qualification/release/*.png binary
 /gallery/* -text whitespace=cr-at-eol
 /flight.css text eol=lf
+/docs/** text eol=lf
+/docs/media/* binary
+/docs/simulator/index.html binary
