@@ -19,6 +19,14 @@ vec3 belts(float lat, vec3 high, vec3 low, float turbulence) {
     return ((high * wave) + (low * (1.0 - wave)));
 }
 
+float relative_flux(float range_au, float visible) {
+    return (visible / max((range_au * range_au), 1e-06));
+}
+
+float air_density(float altitude, float scale_height) {
+    return pow(0.36787944117, (max(altitude, 0.0) / scale_height));
+}
+
 layout(location = 0) out vec4 FragColor;
 
 void main() {
@@ -27,6 +35,8 @@ void main() {
     vec3 uv = vec3((frag_coord.x / float(ubo.width)), (frag_coord.y / float(ubo.height)), 1.0);
     vec3 n = normalize(uv);
     vec3 base = belts(n.y, vec3(0.98, 0.83, 0.65), vec3(0.64, 0.41, 0.25), n.x);
-    out_color = tint(n, vec3(0.0, 0.0, 1.0), base, vec3(0.3, 0.7, 0.9));
+    float flux = relative_flux(1.0, 1.0);
+    float density = air_density(0.0, 1.0);
+    out_color = tint(n, vec3(0.0, 0.0, 1.0), (base * flux), (vec3(0.3, 0.7, 0.9) * density));
     FragColor = vec4(out_color, 1.0);
 }

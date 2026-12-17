@@ -23,7 +23,7 @@ def verify():
     release = read('../RELEASE.json')
     for path, expected in release.items():
         check(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == expected, path)
-    browser = read('result.json')
+    browser = read('exploration/result.json')
     check(browser['html'] == release['index.html'], 'tested page')
     check(browser['massTest'] and not browser['errors'] and not browser['external'], 'browser')
     generated = read('../engine/generated/build.json')
@@ -53,7 +53,27 @@ def verify():
     peak = max(abs(v['energy'] / year['initial']['energy'] - 1) for v in samples)
     check(peak == year['peak'] == browser['yearPeak'] and peak < .001, 'energy')
     check(all(.95 < v['earth'] < 1.05 and .002 < v['moon'] < .0032 for v in samples), 'range')
-    print('Verified', len(release), 'build files, seven WebGL comparisons, Vulkan summary and year samples')
+    lighting = read('exploration/lighting.json')
+    play = read('exploration/checks.json')
+    check(lighting['html'] == play['html'] == browser['html'], 'candidate')
+    check(lighting['lighting'] == play['interaction'] == 'PASS', 'browser tests')
+    check(lighting['maxDelta'] < .0001 and lighting['rejected'], 'discs')
+    check(lighting['graphics']['moonMatch'] and len(lighting['sweep']) == 9, 'bodies')
+    check(play['mapAligned'] and play['impulse']['changed'] == [12, 13, 14], 'controls')
+    data = read('../engine/encounters.json')
+    sources = read('../engine/sources.json')
+    check(len(data) == len(play['flights']) == len(sources) == 4, 'encounters')
+    for mission, row, src in zip(data, play['flights'], sources):
+        check(mission['title'] == row['title'] == src['title'], 'title')
+        track = mission['orbit']
+        check(len(track) == src['craft']['samples'] == row['matched'] == row['count'], 'samples')
+        check(len(mission['sun']) == src['sun']['samples'], 'sun')
+        check(all(len(v) == 6 and all(map(math.isfinite, v)) for v in track + mission['sun']), 'vector')
+        ranges = [math.hypot(*v[:3]) for v in track]
+        check(row['i'] == mission['nearest'] == ranges.index(min(ranges)), 'closest sample')
+        check(abs(row['range'] - min(ranges)) < 1e-7, 'range')
+        check(abs(row['maxError'] - src['craft']['midpointMaxKm']) < 1e-7, 'interpolation')
+    print('Verified', len(release), 'build files, gravity, stored lighting and four encounter results')
 
 
 if __name__ == '__main__':

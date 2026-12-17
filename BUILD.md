@@ -23,7 +23,7 @@ python -B tools/lower.py /path/to/compiler/visilang-pipeline-lead-2026-12-12/bas
 git diff --no-index -- engine/generated regenerated
 ```
 
-The adapter checks the Python source fingerprint, invokes sdk.compile_source and emits the canonical IR and SDK GLSL. The generated programs.json supplies WebGL 2 entry points. Each compute invocation becomes one fragment at a fixed body index. Each of the three banks holds two ten-texel RGBA32F textures. A pass reads the current targets, writes the alternate texture for its destination and swaps that bank. The next pass samples the completed result in the same context. Readback uses RGBA/FLOAT after a batch. The browser displays the generated tint and belts functions within body.glsl. The standalone sample entry point is retained as compiler evidence.
+The adapter checks the Python source fingerprint, invokes sdk.compile_source and emits the canonical IR and SDK GLSL. The generated programs.json supplies WebGL 2 entry points. Each compute invocation becomes one fragment at a fixed body index. Each of the three banks holds two ten-texel RGBA32F textures. A pass reads the current targets, writes the alternate texture for its destination and swaps that bank. The next pass samples the completed result in the same context. Readback uses RGBA/FLOAT after a batch. The browser displays the generated tint, belts, relative_flux and air_density functions within body.glsl. The standalone sample entry point is retained as compiler evidence.
 
 ## Live browser check
 
@@ -31,10 +31,12 @@ Provide Node.js, an installed Playwright module and a Chromium-family executable
 
 ```sh
 node qualification/browser.cjs /absolute/path/to/playwright /absolute/path/to/browser index.html local-results/run-01
+node qualification/lighting.cjs /absolute/path/to/playwright /absolute/path/to/browser index.html local-results/light-01
+node qualification/exploration.cjs /absolute/path/to/playwright /absolute/path/to/browser index.html local-results/flight-01
 ```
 
-Create the local-results parent first. The test blocks external requests, captures live device identity, screenshots, numerical state and a year of energy samples, and checks interaction. Compare [recorded results](qualification/RESULTS.md). Preserve any first failure and use a fresh directory for a repeat. The native Vulkan and Metal checks use storage buffers and compute dispatches separately.
+Create the local-results parent first. The test blocks external requests, captures live device identity, screenshots, numerical state and a year of energy samples, and checks interaction. Compare [recorded results](qualification/exploration/RESULTS.md). Preserve any first failure and use a fresh directory for a repeat. The native Vulkan and Metal checks use storage buffers and compute dispatches separately.
 
 ## Next release work
 
-Prioritise a continuous camera transition from the compressed map to local orbital scale, longer trajectory checks with an independent ephemeris and an interactive comparison of the initial orbit guides with measured paths. Keep the public experiment separate from the research projects. Review licence scope and historical media before deciding what to publish.
+The map now blends into a local observer, and the impulse experiment records a measured trail. Longer trajectory checks against an independent ephemeris remain open. Keep the public experiment separate from the research projects. Review licence scope and historical media before deciding what to publish.

@@ -10,3 +10,4 @@
 /tools/** text eol=lf
 /qualification/** text eol=lf
 /qualification/*.png binary
+/qualification/exploration/*.png binary

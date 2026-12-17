@@ -13,3 +13,7 @@ Earth uses a one-bit geographic mask from [Natural Earth 1:50m land](https://www
 ## Distribution status
 
 Apache-2.0 is proposed for the new code, subject to owner review. This file does not grant that licence. Retain existing notices for separately licensed components. Review rights to historical sources and media before publishing the full Git repository. The static demo can be packaged separately from that history.
+
+## Mission data
+
+This version adds four [bounded encounter replays](ENCOUNTERS.md) sourced from the [NASA/JPL Horizons API](https://ssd-api.jpl.nasa.gov/doc/horizons.html). The [input inventory](engine/sources.json) records the source solutions and raw response hashes. The browser uses numerical states only. No NASA application code, imagery, artwork, SDK or external simulation engine is included. The ephemeris is separate from the illustrative J2000 initial conditions. No NASA affiliation or endorsement is implied.

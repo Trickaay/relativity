@@ -5,10 +5,10 @@
     "gravity.ir": "08162ea7b2102d8457995fec777b5247d7a2d10052c0f9864f6dc83faff2bcdc",
     "gravity.rfrk": "d9f064b3bf5af7295941aaeb84efdfe8c52ccf15740e933b6697160e06735e56",
     "kick.glsl": "84a1537ca75631d4c3d433749ea36eb088f2fd0b27cf6005c66ac3b4a1e6c06b",
-    "material.ir": "9e3d73dc0c7ccfa17fc58237c7372b3622ccf45132e984bdc2465127dab674c3",
-    "material.rfrk": "a3fa8261a6331806e6d6551cfff4a70ebcd2ca80aead3b3681df11b358322033",
-    "programs.json": "0c50fe66976ef59ea3313b9eeb4e91c0d72c86d7c752a48025cdae3641befb72",
-    "sample.glsl": "c39354383638c789f55c5afbebae2836dc829d35c4785398de0dbad195ef0d8e"
+    "material.ir": "d9ad747c9ac6fae2ee10b8116ad60c357c2fa3ccda5eeb5b3e424157e53f762d",
+    "material.rfrk": "786e5a104c7134a97ce1985c3dc5aef77e0a630ca80c5dae80249d5b1edb81fd",
+    "programs.json": "88f47ed34bcc3e1feac7dc3d64ffd4dd16039e510b71194d04b0815876728190",
+    "sample.glsl": "8d4eba1e8c1dc1abcc849ce11c7749e2eca6ae7f18d20983ff44fe1b3d1b24c8"
   },
   "revision": "6caadd8836c5f7023b4ebb05490528a9b4d156d0",
   "sdk_sha256": "fbf5882194fa78a95c99ef093afd1d0c8a1f2e2a417e903bf0c5c414f0a2df62"

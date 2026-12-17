@@ -9,9 +9,19 @@ func belts(lat: f32, high: vec3, low: vec3, turbulence: f32) -> vec3:
     wave = 0.51+0.20*sin(t*31.0)+0.16*cos(t*55.0)+0.10*sin(t*129.0)+0.05*cos(t*330.0)
     return high*wave+low*(1.0-wave)
 
+# Relative direct irradiance. Radius is measured in astronomical units.
+func relative_flux(range_au: f32, visible: f32) -> f32:
+    return visible / max(range_au * range_au, 0.000001)
+
+# Scale height in the same units as altitude. One at the reference radius.
+func air_density(altitude: f32, scale_height: f32) -> f32:
+    return pow(0.36787944117, max(altitude,0.0) / scale_height)
+
 # Small standalone material probe in screen coordinates.
 shader sample(width: i32, height: i32):
     uv = vec3(frag_coord.x/f32(width),frag_coord.y/f32(height),1.0)
     n = normalize(uv)
     base = belts(n.y,vec3(0.98,0.83,0.65),vec3(0.64,0.41,0.25),n.x)
-    out_color = tint(n,vec3(0.0,0.0,1.0),base,vec3(0.3,0.7,0.9))
+    flux = relative_flux(1.0,1.0)
+    density = air_density(0.0,1.0)
+    out_color = tint(n,vec3(0.0,0.0,1.0),base*flux,vec3(0.3,0.7,0.9)*density)
