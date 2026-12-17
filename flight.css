@@ -1,0 +1,63 @@
+/* Compact instruments stay outside the moving camera. */
+header{z-index:3}
+#board,#cruise,#anim{color:#071323;background:var(--gold);font-weight:600}
+#inspect,#demos,#resumeView,#leave{border:1px solid var(--edge);background:#0c1625cc}
+#inspect[aria-expanded=true],#inspect:hover,#demos:hover,#leave:hover,#resumeView:hover{color:var(--gold);border-color:#edc79580}
+#scene:is([data-pilot=true],[data-demo=true]) :is(#details,#rail,#tray,#hint,#spaceLow,#board,#about,#missions,#map,#experiment),
+#scene[data-demo=true] :is(#helm,#demos,#leave),#scene[data-flight=true] :is(#board,#demos){display:none}
+.panel,#telemetry{position:absolute;border:1px solid #9ebbd842;background:linear-gradient(140deg,#101d30ec,#060d18eb);border-radius:17px;box-shadow:0 16px 43px #0004;padding:16px 19px;backdrop-filter:blur(14px);font-size:13px}
+#telemetry,#caption{left:3.2%;top:104px;line-height:1.6;font-variant-numeric:tabular-nums}
+#caption{max-width:min(322px,94vw)}
+#telemetry select,#caption select{font-size:21px;background:transparent;color:white;font-weight:450;padding:4px 4px 4px 0;margin:4px 0 6px}
+option{background:#121c2a;color:#fff}
+#telemetry button,.panel button{font-size:13px;background-color:#aec9ea14;padding:7px 11px}
+.panel button:hover,#telemetry button:hover,.panel button[aria-pressed=true]{color:#ffe0b5;background-color:#afc8e32e}
+#description,#navSpeed,#timecode,#manual,#hardware,#screen,#banks,#binding{color:#b7c8db}
+#navMode,#timecode{color:var(--gold)}
+#throttle,#playback{bottom:4%;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;text-align:center}
+.panel label{margin:10px 0 1px;display:flex;align-items:center;gap:8px}
+.panel input{min-width:60px;flex:1;accent-color:var(--gold);padding:0;margin:0}
+.panel output{font:12px Consolas,monospace;min-width:102px;text-align:right}
+#manual,#timecode{margin-top:10px;font-size:12px}
+#pad{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:9px}
+#pad button{justify-content:center;touch-action:none;user-select:none}
+#spectrum{margin-bottom:12px}
+#showroom>button:first-child{float:right}
+#openDisk,#openAtlas{display:grid;width:100%;text-align:left;gap:3px;border:1px solid var(--edge);margin-top:12px;padding:18px;font-size:14px;color:#cbd8ea}
+#openDisk b,#openAtlas b{font-size:20px;font-weight:500;color:#ffdbb1}
+#openDisk{background:radial-gradient(circle at 95% 120%,#f984315e,transparent 55%)}
+#openAtlas{background:radial-gradient(circle at 95% 120%,#337edb63,transparent 55%)}
+#openDisk:hover,#openAtlas:hover{border-color:var(--gold)}
+#diag{right:3.2%;top:86px;width:min(346px,94vw);max-height:calc(100% - 96px);overflow:auto;z-index:8;line-height:1.5;overflow-wrap:anywhere}
+#diag .flex{justify-content:space-between}
+#diag select{width:100%;background:#22344a;margin:9px 0;padding:7px}
+#expandTrace{margin:8px 0;background:none;color:var(--gold);padding:4px 0}
+#expandTrace:before{content:"▸"}#expandTrace[aria-expanded=true]:before{content:"▾"}
+#telemetry #cruise,#anim{background:var(--gold);color:#071323}
+#telemetry #cruise:hover,.panel #anim:hover,#board:hover{background:#ffdaae;color:#071323}
+#showroom button:not(#closeRoom){float:none}
+#diag #shaderText{color:#d7eeff;font:11px/1.38 Consolas,monospace;white-space:pre;overflow:auto;max-height:21vh;margin:6px 0}
+#diag #hash,#screen,#timecode{font:11px/1.5 Consolas,monospace}
+#hideDiag{font-size:18px;line-height:1}
+#banks{margin-top:9px;border-top:1px solid var(--edge);padding-top:9px}
+#integrity,#compareGPU{color:#87e3c6}
+#diag [data-warn=true]{color:#ffbc90}
+#fail{z-index:20}
+@media(max-width:1220px){.tag{display:none}header nav{gap:4px}header button{padding:7px 9px}}
+@media(max-width:945px){#inspect span,#about span{display:none}#about:after{content:"?"}header nav{gap:3px}.brand{font-size:18px}.brand svg{width:26px}header button{font-size:12px;padding:6px}#telemetry,#caption{top:70px}}
+@media(max-width:760px){
+ #scene[data-flight=false]:not([data-pilot=true]):not([data-demo=true]) header .brand,#about{display:none}
+ header nav{flex-wrap:wrap;justify-content:center}header{justify-content:space-between;padding:11px 2%}
+ #scene[data-flight=false]:not([data-pilot=true]):not([data-demo=true]) header{justify-content:center}
+ #diag{top:56px;max-height:calc(100% - 63px)}
+ .panel,#telemetry{padding:10px;border-radius:12px;font-size:12px}
+ .panel .flex,#telemetry .flex{gap:4px;justify-content:center}
+ .panel button,#telemetry button,#board,#demos,#leave,#resumeView,#inspect{padding:7px 6px;font-size:11px}
+ #telemetry,#caption{top:60px;max-width:94%}#telemetry select,#caption select{font-size:17px}
+ #telemetry,#caption,#playback,#throttle{background:#07111ecd}
+ #throttle,#playback{bottom:max(10px,env(safe-area-inset-bottom))}
+ #playback{min-width:min(282px,94vw)}
+ #manual{width:min(300px,88vw)}
+}
+@media(max-width:375px){#board,#demos,#map,#missions,#experiment,#inspect{font-size:10px;padding:5px 3px}header .brand{display:none}header{justify-content:center}}
+@media(max-height:545px){#telemetry,#caption{top:51px;max-width:45%;padding:8px}#throttle,#playback{left:auto;right:2%;transform:none;bottom:7px;max-height:70%;overflow:auto}#diag{top:48px;max-height:calc(100% - 54px)}}

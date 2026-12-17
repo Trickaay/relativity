@@ -1,0 +1,47 @@
+{
+  "saturn": {
+    "look": 1,
+    "sha256": "6b9dffa7775ebb1d4c3c9a6f5127688180b2e4f3f82e48ec637d332d12fcd624",
+    "compact": "d35d154555f8bb9efbf110ec62cbf146a5a4bd8f7828bed2e457521a763c0ba2"
+  },
+  "earth": {
+    "look": 4,
+    "sha256": "28dd5610786369196c56b1319c4bb8d44b325e3be6d7045217cb32bd91ac88fd",
+    "compact": "37a1f3c5af3563e007285abcbbd2dce07c93d537fe2703b10082d85654249324"
+  },
+  "jupiter": {
+    "look": 5,
+    "sha256": "8b905b659bedca31ca4cfbab1bd652db313ef2161a98b4604639aed423b99371",
+    "compact": "fb41da43008d3afebdda436274558a91fa009ae404779e90baee4be63e2a05bd"
+  },
+  "moon": {
+    "look": 6,
+    "sha256": "f63a4a1857c83973a757df9c4fa670dda14f68fc20f1d0f57f031e9832afa232",
+    "compact": "902181f6f7b51affcade7876c2a1502dbcf31338885b0a099c02485e459b18a3"
+  },
+  "mars": {
+    "look": 7,
+    "sha256": "0da60d27684a209ffa36f9179ddb56638c9fc6a7b6746b19e248217a0b2a0f1f",
+    "compact": "bce0cdb543655e6eb948c20b90a56a8149848dc4fee0b3ac842d6e9535cf96c2"
+  },
+  "orbit": {
+    "frame": 201,
+    "original": "7201d6fea1fdd3ea3c6ed29534170de83d34df94a1bc666eb84f948853f7fc0b",
+    "sha256": "a1aa1758ab16475ace2d06fff5e2bc2a158be73a467dd8850f02585472f045a3"
+  },
+  "artemis": {
+    "frame": 404,
+    "original": "32cc3e8cfa4bcfccaf42db2dd1ce7495553941d74b092a6ebe1a0d3549a2ebe2",
+    "sha256": "0bdd5ab46bfd9782e62cc9d1ab22d6f9fc9c382bc510edfd5bc74cda1d899b49"
+  },
+  "disk": {
+    "frame": 739,
+    "original": "85bbe7fa26ab9e41c63c951d02364a1f48f297885d985d228092b9b180084b97",
+    "sha256": "6d338cd4f9a7a92f5dead9616bb71f4c69f10cf5a708dfce1eaec7999c508166"
+  },
+  "atlas": {
+    "frame": 724,
+    "original": "4d0487ad8e5789bbc530dbae515ca8cbbd3f15b0656709af548a3a7f40dbd33b",
+    "sha256": "e3afb29e8dee4402d4eebea4e1fd80c8e0faf2b50a972e370527dcd3dd1b03a6"
+  }
+}

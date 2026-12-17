@@ -3,11 +3,10 @@ const space=$('space'),ink=$('lines').getContext('2d'),gl=space.getContext('webg
 const TAU=2*Math.PI,N=D.names.length,sub=(a,b)=>a.map((v,i)=>v-b[i]),mag=a=>Math.hypot(...a)
 const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),unit=a=>a.map(v=>v/(mag(a)||1))
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b))
-const vert=`#version 300 es
-void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(2.*p-1.,0,1);}`
-function program(fragment){
+const vert=D.vertex
+function program(fragment,key,vertex=vert){
  const p=gl.createProgram()
- for(const [stage,text] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,fragment]]){
+ for(const [stage,text] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
   const shader=gl.createShader(stage)
   gl.shaderSource(shader,text);gl.compileShader(shader)
   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader))
@@ -15,6 +14,7 @@ function program(fragment){
  }
  gl.linkProgram(p)
  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
+ linked(key,p)
  return p
 }
 const loc=(p,k)=>gl.getUniformLocation(p,k)
@@ -31,7 +31,7 @@ class Gravity{
   if(!gl||!gl.getExtension('EXT_color_buffer_float'))throw Error('Enable WebGL 2 and floating-point colour buffers in a hardware-accelerated browser.')
   this.fbo=gl.createFramebuffer()
   this.programs={}
-  for(const k of ['accel','kick','drift'])this.programs[k]=program(D.kernels[k])
+  for(const k of ['accel','kick','drift'])this.programs[k]=program(D.kernels[k],k)
   this.reset()
  }
  reset(){
@@ -70,7 +70,7 @@ class Gravity{
   })
   gl.uniform1i(loc(p,'n'),N);gl.uniform1f(loc(p,'dt'),D.dt*(key==='kick'?.5:1))
   gl.uniform1f(loc(p,'g'),D.g);gl.uniform1f(loc(p,'eps2'),D.eps2)
-  gl.drawArrays(gl.TRIANGLES,0,3);dest.reverse()
+  triangle(key);dest.reverse()
  }
  advance(n){
   for(let i=0;i<n;i++){
@@ -83,7 +83,7 @@ class Gravity{
   for(const name of ['bodies','vel','acc']){
    this.target(this.banks[name][0])
    const a=new Float32Array(4*N)
-   gl.readPixels(0,0,N,1,gl.RGBA,gl.FLOAT,a)
+   diag.readbacks++;gl.readPixels(0,0,N,1,gl.RGBA,gl.FLOAT,a)
    this[name]=Array.from({length:N},(_,i)=>Array.from(a.slice(i*4,i*4+3)))
    this[name+'Raw']=Array.from(a)
    if(!a.every(Number.isFinite))throw Error('Nonfinite state')
@@ -125,6 +125,10 @@ function resize(){
  dpr=Math.min(1.75,devicePixelRatio,Math.sqrt(2200000/(innerWidth*innerHeight)))
  W=space.width=$('lines').width=Math.round(innerWidth*dpr)
  H=space.height=$('lines').height=Math.round(innerHeight*dpr)
+ if(!flight){
+  const m=metrics(focus),limit=m.home/m.floor
+  zoom=Math.min(zoom,limit);goal=Math.min(goal,limit)
+ }
  dirty=true
 }
 function metrics(id){
@@ -247,6 +251,7 @@ function startMission(m){
  focus=m.id;heading=aim=0
  flight={m,i:m.nearest,ride:false,solar:false,zoom:1,running:false}
  flight.dark=m.orbit.findIndex((v,j)=>readTrack(m,j).eclipse==='Total eclipse')
+ $('take').hidden=m.id!==9
  $('shadow').hidden=flight.dark<0
  if(flight.dark>0){
   let lo=0,hi=flight.dark
@@ -288,7 +293,7 @@ function eclipseDemo(){
  yaw=Math.atan2(source[0],source[2]);pitch=Math.asin(source[1]/mag(source))
  shadow={phase:0,running:true};dirty=true
 }
-function instant(){return flight?readTrack(flight.m,flight.i):null}
+function instant(){return trial?trialInstant():flight?readTrack(flight.m,flight.i):null}
 function lighting(id,axes,state){
  const R=D.radii[id]
  const sun=state?state.star:scale(convert(sub(sim.bodies[0],sim.bodies[id])),D.au)
@@ -300,7 +305,23 @@ function lighting(id,axes,state){
  }
  return {star:scale(matrix(axes,sun),1/R),blocker:scale(matrix(axes,occ),1/R),blockRadius:other&&!flight?D.radii[other]/R:0}
 }
+function paintBody({id,x,y,dist,f,axes,lights,ang,ray,opacityScale=1}){
+  const R=D.radii[id]
+  const uniforms={focal:f,opacityScale,angle:(ang*.18+(id===3?.28:id*.7))%TAU,
+    auScale:R/D.au,solarRadius:D.radii[0]/R,air:airOn?heights[id]/R:0,
+    relief:canLand(id)&&!flight?.ride ? .00019*smooth((.047-(dist-1))/.041):0,
+    blockRadius:lights.blockRadius}
+  for(const [name,val] of Object.entries(uniforms))gl.uniform1f(loc(body,name),val)
+  for(const [name,v] of Object.entries({star:lights.star,blocker:lights.blocker,
+   observer:[0,0,dist],pole:unit([tilt[id],1,id===6?.33:.08])}))gl.uniform3fv(loc(body,name),v)
+  gl.uniformMatrix3fv(loc(body,'toWorld'),false,axes.flat())
+  gl.uniformMatrix3fv(loc(body,'rayFrame'),false,ray)
+  gl.uniform2f(loc(body,'center'),x,y);gl.uniform1i(loc(body,'id'),id)
+  triangle('body')
+}
 function draw(now){
+ if(demo)return renderGallery()
+ if(pilot)return renderFlight()
  const state=instant(),mobile=innerWidth<=660
  let axes=orient(yaw,pitch)
  if(flight?.ride){
@@ -309,7 +330,8 @@ function draw(now){
  }
  const [right,up,eye]=axes,view=r=>matrix(axes,convert(r))
  const m=metrics(focus)
- const cx=W*(mobile?.5:mix(.605,.56,atlas)),cy=H*(mobile?.49:.545)
+ const comparison=trial?trialView():null
+ const cx=comparison?.x??W*(mobile?.5:mix(.605,.56,atlas)),cy=comparison?.y??H*(mobile?.49:.545)
  const base=Math.min(W*(mobile?.462:.37),H*(mobile?.276:.321))
  function projection(r){
   const length=mag(r),v=view(r)
@@ -317,10 +339,10 @@ function draw(now){
   return [cx+v[0]*k,cy+v[1]*k,v[2]*k]
  }
  const chart=flight&&!flight.ride
- const f=chart?H*4:flight?.solar?H*1.75:m.f
+ const f=trial?comparison.f:chart?H*4:flight?.solar?H*1.75:m.f
  const markerSize=id=>(id===0?14:Math.max(4,sizes[id]*.26))*dpr*Math.sqrt(mapZoom)
  const mapAltitude=id=>Math.hypot(1,f/markerSize(id))-1
- const h=flight?.ride?mag(state.r)/D.radii[focus]-1:chart?
+ const h=trial?comparison.h:flight?.ride?mag(state.r)/D.radii[focus]-1:chart?
   Math.hypot(1,f/(base*(focus===9?.195:.65)*flight.zoom))-1:logMix(m.home/zoom,mapAltitude(focus),atlas)
  const low=flight||focus===0?0:smooth(Math.log(.95/h)/4)
  const look=flight?.ride?Math.max(0,Math.asin(1/(1+h))-.19):low*(Math.asin(1/(1+h))-.126+aim)
@@ -332,8 +354,8 @@ function draw(now){
  dirty=false
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H)
  gl.disable(gl.BLEND);gl.disable(gl.SCISSOR_TEST);gl.useProgram(sky)
- gl.uniform2f(loc(sky,'size'),W,H);gl.uniform2f(loc(sky,'look'),yaw*.19+heading*low*.27,pitch*.26+look*.29)
- gl.drawArrays(gl.TRIANGLES,0,3)
+ gl.uniform1i(loc(sky,'travel'),0);gl.uniform2f(loc(sky,'size'),W,H);gl.uniform2f(loc(sky,'look'),yaw*.19+heading*low*.27,pitch*.26+look*.29)
+ triangle('sky')
  ink.clearRect(0,0,W,H);markers=[]
  if(atlas>0){
   ink.save();ink.globalAlpha=atlas
@@ -346,7 +368,7 @@ function draw(now){
   if(experiment)path(experiment.trail,'#ffc578',2.1)
   ink.restore()
  }
- gl.useProgram(body);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
+ gl.useProgram(body);gl.uniform1i(loc(body,'travel'),0);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,land);gl.uniform1i(loc(body,'land'),0)
  gl.enable(gl.SCISSOR_TEST)
  for(let id=0;id<N;id++){
@@ -367,18 +389,8 @@ function draw(now){
    const e=Math.ceil(radius*(id===6?3.6:id===0?5:1.35))+2
    gl.scissor(Math.floor(x-e),Math.floor(y-e),2*e+2,2*e+2)
   }
-  const ang=flight?flight.i*120/86400:sim.steps*D.dt
-  const uniforms={focal:f,opacityScale:id===focus?1:atlas,angle:(ang*.18+(id===3?.28:id*.7))%TAU,
-    auScale:R/D.au,solarRadius:D.radii[0]/R,air:airOn?heights[id]/R:0,
-    relief:canLand(id)&&!flight?.ride ? .00019*smooth((.047-(dist-1))/.041):0,
-    blockRadius:lights.blockRadius}
-  for(const [name,val] of Object.entries(uniforms))gl.uniform1f(loc(body,name),val)
-  for(const [name,v] of Object.entries({star:lights.star,blocker:lights.blocker,
-   observer:[0,0,dist],pole:unit([tilt[id],1,id===6?.33:.08])}))gl.uniform3fv(loc(body,name),v)
-  gl.uniformMatrix3fv(loc(body,'toWorld'),false,axes.flat())
-  gl.uniformMatrix3fv(loc(body,'rayFrame'),false,id===focus?ray:identity)
-  gl.uniform2f(loc(body,'center'),x,y);gl.uniform1i(loc(body,'id'),id)
-  gl.drawArrays(gl.TRIANGLES,0,3)
+  const ang=trial?trial.time/86400:flight?flight.i*120/86400:sim.steps*D.dt
+  paintBody({id,x,y,dist,f,axes,lights,ang,ray:id===focus?ray:identity,opacityScale:id===focus?1:atlas})
  }
  gl.disable(gl.SCISSOR_TEST);gl.disable(gl.BLEND)
  if(atlas>.4){
@@ -395,6 +407,7 @@ function draw(now){
   }
   ink.restore()
  }
+ if(trial){chartTrial();return}
  if(chart)drawPath(state)
  if(flight?.solar)drawSolarDetail(state)
  updateInfo(state)
@@ -460,6 +473,9 @@ function updateInfo(state){
  for(const name of ['map','experiment','worlds'])$(name).hidden=!!flight
  $('tray').querySelector('footer').hidden=!!flight
  for(const name of ['transport','return','trackStatus'])$(name).hidden=!flight
+ $('demos').disabled=!!journey
+ $('board').disabled=!!journey||map||!!shadow
+ $('board').title=map?'Select a world first':shadow?'Exit eclipse first':'Enter six-axis camera'
  $('actions').hidden=!!flight||map||focus===0
  $('eclipse').hidden=id!==3&&id!==9
  $('approach').hidden=!!shadow
@@ -505,6 +521,7 @@ function pause(on){playing=!on;clock=0;dirty=true}
 const pointers=new Map()
 let drag,dist=0
 function controls(){
+ trialControls();debugControls();pilotControls();galleryControls()
  D.names.forEach((name,i)=>{
   const b=document.createElement('button')
   b.innerHTML='<span class="face '+name.toLowerCase()+'"><i style="--r:'+sizes[i]+'px;--c:'+colors[i]+'"></i></span>'+name
@@ -518,7 +535,7 @@ function controls(){
  })
  $('missions').onclick=()=>$('library').showModal()
  $('dismiss').onclick=()=>$('library').close()
- $('return').onclick=endMission
+ $('return').onclick=()=>trial?returnToTrack():endMission()
  $('ride').onclick=()=>{flight.ride=!flight.ride;flight.solar=false;dirty=true}
  $('scrub').oninput=e=>{flight.i=+e.target.value;flight.running=false;dirty=true}
  $('closest').onclick=()=>replay(flight.m.nearest)
@@ -557,14 +574,18 @@ function controls(){
   else choose(focus,map,true)
  }
  $('about').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close()
- space.onwheel=e=>{e.preventDefault();change(Math.exp(clamp(-e.deltaY*.0023,-1,1)))}
+ space.onwheel=e=>{e.preventDefault();if(demo)return galleryZoom(e.deltaY);if(pilot)return setPower(-Math.sign(e.deltaY)*.25);change(Math.exp(clamp(-e.deltaY*.0023,-1,1)))}
  space.onpointerdown=e=>{
+  if(document.activeElement!==document.body)document.activeElement.blur()
   space.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])
   drag=[e.clientX,e.clientY,yaw,pitch,heading,aim];dist=0
  }
  space.onpointermove=e=>{
   if(!pointers.has(e.pointerId))return
+  const [x,y]=pointers.get(e.pointerId)
   pointers.set(e.pointerId,[e.clientX,e.clientY])
+  if(demo)return galleryDrag(e.clientX-x,e.clientY-y)
+  if(pilot)return steer((e.clientX-x)*.004,(y-e.clientY)*.004,0)
   if(pointers.size===2){
    const [a,b]=pointers.values(),m=mag(sub(a,b))
    if(dist>0)change(m/dist)
@@ -578,7 +599,7 @@ function controls(){
  }
  space.onpointerup=e=>{
   pointers.delete(e.pointerId)
-  if(map&&!journey&&drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){
+  if(!demo&&!pilot&&map&&!journey&&drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){
    const a=markers.map(p=>[Math.hypot(e.clientX*dpr-p.x,H-e.clientY*dpr-p.y),p.id]).sort((a,b)=>a[0]-b[0])[0]
    if(a&&a[0]<21*dpr)choose(a[1])
   }
@@ -586,10 +607,18 @@ function controls(){
  }
  space.onpointercancel=e=>{pointers.delete(e.pointerId);drag=null}
  addEventListener('resize',resize)
- addEventListener('blur',()=>keys.clear())
+ addEventListener('blur',releaseInput)
+ document.addEventListener('visibilitychange',()=>{last=0;releaseInput()})
  addEventListener('keyup',e=>keys.delete(e.code))
  addEventListener('keydown',e=>{
-  if(modal()||e.target.matches('select,input'))return
+  if(modal())return
+  if(e.code==='F2'||(e.code==='Escape'&&!$('diag').hidden)){e.preventDefault();if(!e.repeat)toggleDiag();return}
+  if(e.code==='Escape'&&demo)return closeGallery()
+  if(e.code==='Escape'&&pilot)return disembark()
+  if(e.target.matches('select,input')||e.ctrlKey||e.metaKey||e.altKey)return
+  if(demo)return galleryKey(e)
+  if(pilot)return flyKey(e)
+  if(trial){if(e.code==='Escape')returnToTrack();if(e.code==='Space'){e.preventDefault();toggleTrial()}return}
   if(e.code==='Space'){e.preventDefault();$(flight?'replay':'play').click()}
   if(flight){if(e.code==='Escape')endMission();return}
   if(e.code==='KeyM')choose(focus,!map)
@@ -604,15 +633,22 @@ function advance(n){
   if(experiment.trail.length>1024)experiment.trail.shift()
  }
 }
-function modal(){return $('guide').open||$('lab').open||$('library').open}
+function modal(){return $('showroom').open||$('guide').open||$('lab').open||$('library').open}
 function fail(e){pause(true);$('fail').hidden=false;textError(e)}
 function textError(e){show('fail','Relativity could not start. '+e.message);console.error(e)}
 function frame(now){
  try{
   const elapsed=last?Math.min(.16,(now-last)/1000):0;last=now
   if(!document.hidden&&!modal()){
+   if(demo)galleryTime(elapsed)
+   else if(pilot)fly(elapsed)
+   else{
    motion(now,elapsed)
-   if(flight?.running){
+   if(trial?.running){
+    trial.time=Math.min(trial.end,trial.time+elapsed*(trial.end-trial.start)/22)
+    if(trial.time===trial.end)trial.running=false
+    dirty=true
+   }else if(flight?.running){
     const lastIndex=flight.m.orbit.length-1
     flight.i=Math.min(lastIndex,flight.i+elapsed*lastIndex/65)
     if(flight.i===lastIndex)flight.running=false
@@ -624,14 +660,17 @@ function frame(now){
     const n=Math.floor(clock+1e-8)
     if(n>0){advance(n);clock-=n;dirty=true}
    }
+   }
   }
   if(dirty)draw(now)
+  if(!$('diag').hidden&&now-diag.lastUpdate>250){refreshPanel();diag.lastUpdate=now}
   requestAnimationFrame(frame)
  }catch(e){fail(e)}
 }
 try{
+ space.addEventListener('webglcontextlost',()=>{releaseInput();$('fail').hidden=false;show('fail','The browser lost its graphics context. Reload to restart Relativity.')})
  sim=new Gravity()
- sky=program(D.sky);body=program(D.body.replace('__MATERIAL__',D.kernels.sample))
+ sky=program(D.sky,'sky');body=program(D.body.replace('__MATERIAL__',D.kernels.sample),'body')
  land=geography()
  show('code',D.source)
  show('renderer','VisiLang compiles gravity and material functions to GLSL. A WebGL 2 adapter runs the three physics kernels as floating-point texture passes. JavaScript handles camera, timing and display. Compiler '+D.build.revision.slice(0,10)+'.')

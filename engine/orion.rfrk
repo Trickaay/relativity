@@ -1,0 +1,16 @@
+# Earth-centred nonrotating axes. Distances in km, accelerations in km/s^2.
+func attraction(delta: vec3, gm: f32) -> vec3:
+    rr = dot(delta,delta)
+    return delta * (gm / (rr * sqrt(rr)))
+
+func differential(r: vec3, source: vec3, gm: f32) -> vec3:
+    return attraction(source-r,gm) - attraction(source,gm)
+
+func orion_force(r: vec3, moon: vec3, sun: vec3, mu: vec3) -> vec3:
+    earth = attraction(r,-mu.x)
+    lunar = differential(r,moon,mu.y)
+    solar = differential(r,sun,mu.z)
+    return earth + lunar + solar
+
+shader flight_force(r: vec3, moon: vec3, sun: vec3, mu: vec3):
+    out_color = orion_force(r,moon,sun,mu)

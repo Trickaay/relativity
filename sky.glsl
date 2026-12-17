@@ -3,6 +3,10 @@ precision highp float;
 out vec4 color;
 uniform vec2 size;
 uniform vec2 look;
+uniform bool travel;
+uniform mat3 axes;
+uniform float focal;
+uniform vec2 center;
 float hash(vec2 p){
     vec3 r=fract(p.xyx*vec3(.1031,.1030,.0973));
     r+=dot(r,r.yzx+33.33);
@@ -31,9 +35,7 @@ vec3 stars(vec2 pixel,float scale,float fraction){
     return mix(vec3(.52,.71,1.),vec3(1.,.79,.59),a)*
        (exp(-d/(.38+1.11*a))+.09*exp(-d*.049))*pow(hash(cell+.73),2.)*1.6;
 }
-void main(){
-    vec2 p=(gl_FragCoord.xy-.5*size)/size.y;
-    vec2 q=p+look;
+vec3 backdrop(vec2 q){
     float dust=mist(q*4.3);
     float y=q.y-.48*q.x-.09+.21*(dust-.52);
     float haze=exp(-y*y*12.)*pow(mist(q*6.+dust*.5),3.);
@@ -41,5 +43,21 @@ void main(){
     sky+=mix(vec3(.20,.30,.46),vec3(.37,.25,.19),mist(q*7.))*haze;
     vec2 px=q*970.;
     sky+=stars(px,15.,.25)*.72+stars(px,38.,.33)+stars(px,5.4,.053+haze*.74)*.28;
-    color=vec4(sky,1);
+    return sky;
+}
+void main(){
+    if(!travel){
+        color=vec4(backdrop((gl_FragCoord.xy-.5*size)/size.y+look),1.);
+        return;
+    }
+    // Blend two spherical charts away from each longitude cut and pole.
+    vec3 v=axes*normalize(vec3((gl_FragCoord.xy-center)/focal,-1.));
+    float w=smoothstep(-.32,.32,v.z);
+    vec3 a=vec3(0.),b=vec3(0.);
+    if(w<1.)a=backdrop(vec2(atan(v.x,-v.z),asin(clamp(v.y,-1.,1.))));
+    if(w>0.)b=backdrop(vec2(atan(-v.x,v.z),asin(clamp(v.y,-1.,1.)))+vec2(3.14,0.));
+    vec3 sky=mix(a,b,w);
+    float polar=smoothstep(.77,.96,abs(v.y));
+    if(polar>0.)sky=mix(sky,backdrop(v.xz+vec2(0.,v.y>0.?2.:-2.)),polar);
+    color=vec4(sky,1.);
 }

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060911">
+  <title>Relativity — Simulator</title>
+  <link rel="icon" href="orbit.svg">
+  <link rel="stylesheet" href="showcase.css">
+  <style>
+    body { height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden }
+    .tools { display:flex; gap:18px; align-items:center; padding:0 14px; min-height:40px; border-bottom:1px solid var(--hair); font-size:14px }
+    .tools a,.tools button { display:flex; gap:8px; align-items:center; min-height:36px; color:var(--muted) }
+    .tools a:first-child,.tools button:hover,.tools a:hover { color:var(--gold) }
+    .tools svg { width:17px }
+    #notice { margin-right:auto; font-size:13px; color:var(--muted) }
+    .tools [hidden] { display:none }
+    iframe { display:block; border:0; flex:1; min-height:0; width:100%; outline:none }
+    @media(max-width:680px){
+      .tools { gap:10px; padding-inline:9px; font-size:13px }
+      .tools span { position:absolute; width:1px; height:1px; overflow:hidden }
+      #notice { font-size:12px }
+      .tools a,.tools button { min-width:31px; justify-content:center }
+    }
+  </style>
+</head>
+<body>
+  <div class="tools">
+    <a id="back" href="index.html" aria-label="Back to showcase" title="Back to showcase">
+      <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Showcase</span>
+    </a>
+    <div id="notice" role="status">Opening Relativity…</div>
+    <a href="simulator/index.html" target="_blank" rel="noopener" title="Open standalone simulator in a new tab" aria-label="Open standalone simulator in a new tab">
+      <span>Standalone</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
+    <button id="expand" hidden aria-label="Full screen" title="Full screen"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+  </div>
+  <noscript>The simulator needs JavaScript and WebGL 2. <a href="media/relativity-720.mp4">Watch the trailer</a></noscript>
+  <iframe title="Interactive Relativity simulator" allowfullscreen></iframe>
+  <script src="play.js"></script>
+</body>
+</html>

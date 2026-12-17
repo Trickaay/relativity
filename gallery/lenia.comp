@@ -1,0 +1,47 @@
+#version 450
+
+layout(local_size_x = 64) in;
+
+layout(std430, set = 0, binding = 0) readonly buffer Points { vec4 points[]; };
+layout(std430, set = 1, binding = 0) buffer Updated { vec4 updated[]; };
+
+layout(set = 2, binding = 0) uniform UBO {
+    uint n;
+} ubo;
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= uint(ubo.n)) return;
+    vec4 center = points[i];
+    float density = 0.0;
+    float gx = 0.0;
+    float gy = 0.0;
+    float px = 0.0;
+    float py = 0.0;
+    for (int j = 0; j < int(ubo.n); j++) {
+        float dx = (center.x - points[j].x);
+        float dy = (center.y - points[j].y);
+        float r2 = ((dx * dx) + (dy * dy));
+        float _relativity_user_distance = sqrt(max(r2, 1e-10));
+        float offset = (_relativity_user_distance - 4.0);
+        float k = (0.022 * exp(((-offset) * offset)));
+        density = (density + k);
+        if ((r2 > 1e-10)) {
+            float slope = ((((-2.0) * offset) * k) / _relativity_user_distance);
+            gx = (gx + (dx * slope));
+            gy = (gy + (dy * slope));
+            if ((_relativity_user_distance < 1.0)) {
+                float repel = ((1.0 - _relativity_user_distance) / _relativity_user_distance);
+                px = (px + (dx * repel));
+                py = (py + (dy * repel));
+            }
+        }
+    }
+    float gap = ((density - 0.6) / 0.15);
+    float dg = ((((-2.0) / 0.15) * gap) * exp(((-gap) * gap)));
+    updated[i] = vec4((center.x + (0.1 * (px + (gx * dg)))), (center.y + (0.1 * (py + (gy * dg)))), 0.0, 0.0);
+
+    // Atlas-only rigid angular drift after the generated energy update.
+    float theta = 0.004;
+    updated[i].xy = mat2(cos(theta),sin(theta),-sin(theta),cos(theta))*updated[i].xy;
+}

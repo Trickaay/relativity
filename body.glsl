@@ -8,6 +8,7 @@ uniform float opacityScale,focal,angle,auScale,solarRadius,blockRadius,air,relie
 uniform vec3 observer,star,blocker;
 uniform mat3 rayFrame;
 uniform int id;
+uniform bool travel;
 out vec4 color;
 __MATERIAL__
 float hash(vec3 p){
@@ -198,7 +199,7 @@ void main(){
         float d=length(cp);
         rgb=vec3(1.3,.63,.18);
         alpha=.8*exp(-5.*(d-1.))+.19*exp(-1.22*(d-1.));
-    }else if(id!=0){
+    }else if(id!=0&&!travel){
         vec3 toSun=normalize(star-observer);
         float ar=solarRadius/length(star-observer);
         float diff=length(rd-toSun)/ar;

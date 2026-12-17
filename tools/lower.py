@@ -1,6 +1,7 @@
 """Build the small WebGL 2 adapter from VisiLang SDK GLSL. Fail closed on layout drift."""
 from pathlib import Path
 import hashlib,json,re,sys
+from flight_host import generate
 
 ROOT=Path(__file__).resolve().parents[1]
 COMPILER='6caadd8836c5f7023b4ebb05490528a9b4d156d0'
@@ -18,6 +19,11 @@ def fingerprint(folder):
 
 
 def web(name,src):
+    if name=='flight_force':
+        functions=src[src.index('vec3 attraction('):src.index('layout(location')]
+        main=src[src.index('void main()'):].replace('ubo.','')
+        return ('#version 300 es\nprecision highp float;\nuniform vec3 r, moon, sun, mu;\n'
+                'out vec4 FragColor;\n'+functions+main)
     if name=='sample':
         return src[src.index('vec3 tint('):src.index('layout(location')].strip()
     reads,dest=SLOTS[name]
@@ -44,15 +50,17 @@ def lower(path,out):
     out.mkdir()
     manifest={'revision':COMPILER,'sdk_sha256':sha(Path(sdk.__file__).read_bytes()),'files':{}}
     programs={}
-    for name in ['gravity','material']:
+    for name in ['gravity','material','orion']:
         src=ROOT/'engine'/f'{name}.rfrk'
         artifact=sdk.compile_source(src.read_text(encoding='utf8'),source_id=src.name)
         manifest['files'][src.name]=sha(src.read_bytes())
         (out/(name+'.ir')).write_bytes(artifact.canonical_ir.encode())
+        if name=='orion':
+            (out/'force.js').write_bytes(generate(artifact.canonical_ir).encode())
         for stage in artifact.shaders:
             (out/(stage.name+'.glsl')).write_bytes(stage.glsl_source.encode())
             programs[stage.name]=web(stage.name,stage.glsl_source)
-    if set(programs)!=set(SLOTS)|{'sample'}:
+    if set(programs)!=set(SLOTS)|{'sample','flight_force'}:
         raise ValueError('stages')
     (out/'programs.json').write_bytes((json.dumps(programs,indent=2)+'\n').encode())
     for f in out.iterdir():

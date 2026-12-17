@@ -1,0 +1,58 @@
+{
+  "parent": "4afd343579885cc7831f11dcde4df798cb3389c1",
+  "parentHtml": "fcda0353f3fb26571f7cea6a4310c315c161c2e6300ce69a60c2940785742bc7",
+  "generated": {
+    "files": {
+      "accel.glsl": "59d53fda392022bea0a573115b6f474ba610d3e3fcf3467a54a49005b8da4bf3",
+      "drift.glsl": "4b55380f59e4b1b97fb29afdedcf47c898a37cd80be691ca3d68dc46b2763235",
+      "flight_force.glsl": "2a703d988d26f9db8ec7a7da261b5acae7025fb3a75ff5cf10d0bd337c45c719",
+      "force.js": "ed077295c39ab134e43d5a1f876d8555c9ccb62c4e192e05735990bf232705ae",
+      "gravity.ir": "08162ea7b2102d8457995fec777b5247d7a2d10052c0f9864f6dc83faff2bcdc",
+      "gravity.rfrk": "d9f064b3bf5af7295941aaeb84efdfe8c52ccf15740e933b6697160e06735e56",
+      "kick.glsl": "84a1537ca75631d4c3d433749ea36eb088f2fd0b27cf6005c66ac3b4a1e6c06b",
+      "material.ir": "d9ad747c9ac6fae2ee10b8116ad60c357c2fa3ccda5eeb5b3e424157e53f762d",
+      "material.rfrk": "786e5a104c7134a97ce1985c3dc5aef77e0a630ca80c5dae80249d5b1edb81fd",
+      "orion.ir": "c85ea04d012e4e830b1e2813c10455aa3298c0db80b35785e5269c0621aacbef",
+      "orion.rfrk": "44d4ca428ad90315bc7ec324836f32356d83e797ca4f8881182e6b2ccbc14698",
+      "programs.json": "470366e4831b59f99c411cc09631fd206138dc7efe4905b2952a64e62f4a04c7",
+      "sample.glsl": "8d4eba1e8c1dc1abcc849ce11c7749e2eca6ae7f18d20983ff44fe1b3d1b24c8"
+    },
+    "revision": "6caadd8836c5f7023b4ebb05490528a9b4d156d0",
+    "sdk_sha256": "fbf5882194fa78a95c99ef093afd1d0c8a1f2e2a417e903bf0c5c414f0a2df62"
+  },
+  "firstSdkRaw": "b490eaa92658a886fbf50cda348b2b77c6ad5016c29c24bf48ac9ea3c65d268f",
+  "gallery": {
+    "dynamics.comp": "928320b3b2018ca5bcda695be206046d58dc98a3eddf82540755f6028cc929aa",
+    "lenia.comp": "92d38f3b9d90bda2d79bf85543b7f08ecaf0c517a254d1b8dca765a14b9473e5",
+    "particle3d.comp": "7f0e76c538ec4cdfc0062c82a71baa24b013de50cfaeedb5c49458405715b82a",
+    "particles.frag": "27c2e3c0afa01c1f31e98553dbaa9b6da7c5515557db3989749c868183b9032d",
+    "particles.vert": "755ec8e756dee8a3f10296f3939d4c1afaafd8c77bf260cc8f7ac9d99417a060",
+    "accretion_disk.frag": "2a1be231a66d3daf7f0832747fb26d694ae9aafb7c8cb8ee54e0fb8ded4a58ef"
+  },
+  "atlasBuild": "10969e2da1d2b0bdc04574ce772596d8f64f6449583c7894812189e43dbdaee3",
+  "atlasEngine": "40be225cb42b644db5def742e9b81692f2842b18d19b2b8efa5f7595b5d3577e",
+  "bridge": {
+    "schema": "cross-dynamics.shader-plan/0.1",
+    "status": "INSPECTED",
+    "source": {
+      "path": "engine/generated/accel.glsl",
+      "bytes": 810,
+      "sha256": "59d53fda392022bea0a573115b6f474ba610d3e3fcf3467a54a49005b8da4bf3",
+      "language": "glsl",
+      "source_scan": {
+        "includes_detected": false,
+        "interpretation": "LEXICAL_ONLY_NOT_COMPILED"
+      }
+    },
+    "compilation": "NOT_RUN",
+    "reflection": "NOT_RUN",
+    "native_gpu_execution": "NOT_RUN",
+    "ane_execution": "NOT_APPLICABLE",
+    "subprocesses_executed": 0
+  },
+  "unchanged": {
+    "states.json": "d907b715b8806252df858e226dd5b4dfb479c67ea6bb483b8943d29e4c5c67bb",
+    "error.json": "f0730dba1c978578a55d5d097a3b2087226ef50783f6df69f768152e84c19dfa",
+    "year.json": "b40890e7628653ecf94795feb3d9d58f43a234d1978c22d1d118836ea4b63487"
+  }
+}

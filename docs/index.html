@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060911">
+  <title>Relativity — A VisiLang gravity simulator</title>
+  <meta name="description" content="Fly through the Solar System, replay Artemis II and experiment with gravity in your browser. Explore Relativity and inspect its VisiLang shaders.">
+  <link rel="icon" href="orbit.svg">
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="showcase.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="keys" viewBox="0 0 24 24">
+    <rect x="1" y="5" width="22" height="14" rx="2.5"/>
+    <path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15h8"/>
+  </symbol>
+</svg>
+<a href="#scenes" class="skip">Skip to scenes</a>
+<header class="wrap">
+  <a class="brand" href="#overview"><img src="orbit.svg" width="40" height="40" alt="">VisiLang</a>
+  <nav aria-label="Showcase">
+    <a href="#overview">Overview</a>
+    <a href="#scenes">Scenes</a>
+    <a href="#pipeline">Pipeline</a>
+  </nav>
+  <button id="controls"><svg class="icon" aria-hidden="true"><use href="#keys"/></svg>Controls</button>
+</header>
+<main>
+  <section id="overview" aria-labelledby="title">
+    <picture class="backdrop">
+      <source id="compact" media="(max-width:740px)" srcset="media/saturn-small.webp">
+      <img id="planet" fetchpriority="high" src="media/saturn.webp" alt="Saturn and its rings in the Relativity simulator" width="2880" height="1440">
+    </picture>
+    <div class="wrap hero">
+      <div class="intro">
+        <div class="kicker"><span></span>Interactive space simulator</div>
+        <h1 id="title">Relativity</h1>
+        <p>Explore the Solar System, replay real missions and experiment with gravity in your browser.</p>
+        <div class="actions">
+          <a class="primary" id="launch" href="play.html?view=saturn">Launch simulator <svg aria-hidden="true" class="icon"><use href="#up-right"/></svg></a>
+          <button id="watch"><svg class="icon play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>Watch trailer<span>0:32</span></button>
+        </div>
+      </div>
+      <div class="switcher" role="group" aria-label="Starting world">
+        <div class="caption" aria-live="polite" aria-atomic="true"><span id="world">Saturn</span><span id="number">01</span><span class="line"></span>05</div>
+        <button class="circle" id="previous" aria-label="Previous world"><svg class="icon left" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="circle" id="next" aria-label="Next world"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="scenes" class="wrap" aria-labelledby="explore">
+    <h2 id="explore">Explore scenes</h2>
+    <div class="cards">
+      <a class="scene" href="play.html?view=earth">
+        <div class="thumb"><img src="media/orbit.webp" width="800" height="440" alt=""></div>
+        <h3>Earth orbit<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></h3>
+        <p>Descend through the clouds or line up an eclipse.</p>
+      </a>
+      <a class="scene" href="play.html?view=artemis">
+        <div class="thumb"><img src="media/artemis.webp" width="800" height="440" alt=""></div>
+        <h3>Artemis II<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></h3>
+        <p>Change Orion’s velocity and compare its path with the JPL record.</p>
+      </a>
+      <a class="scene" href="play.html?view=disk">
+        <div class="thumb"><img src="media/disk.webp" width="800" height="440" alt=""></div>
+        <h3>Black hole<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></h3>
+        <p>Tilt a glowing accretion disk and turn up the heat.</p>
+      </a>
+      <a class="scene" href="play.html?view=atlas">
+        <div class="thumb"><img src="media/atlas.webp" width="800" height="440" alt=""></div>
+        <h3>Particle Atlas<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></h3>
+        <p>Rotate a pulsing membrane and explore nine more particle systems.</p>
+      </a>
+    </div>
+  </section>
+  <section id="pipeline" class="wrap" aria-labelledby="how">
+    <div class="explain">
+      <div class="kicker"><span></span>Graphics pipeline</div>
+      <h2 id="how">Inside VisiLang</h2>
+      <p>Every six simulated hours, Relativity updates the motion of ten bodies. The VisiLang compiler turns the gravity equations into typed instructions and GLSL. A browser adapter runs them as WebGL 2 passes.</p>
+      <p>Open the inspector to compare the source with the shaders your browser actually runs.</p>
+      <a class="link" href="play.html?view=pipeline">Inspect live pipeline <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+    </div>
+    <div class="source">
+      <div class="bar" role="group" aria-label="Velocity update source">
+        <button aria-pressed="true" data-source="kernel">VisiLang</button>
+        <button aria-pressed="false" data-source="shader">Generated GLSL</button>
+        <span id="filename">gravity.rfrk</span>
+      </div>
+      <pre id="kernel" tabindex="0" aria-label="VisiLang velocity update"><code><b>kernel</b> <em>kick</em>(n: i32, dt: f32):
+    <b>for</b> i <b>in</b> range(n):
+        v = vel[i].xyz + acc[i].xyz * dt
+        vel[i] = vec4(v.x, v.y, v.z, vel[i].w)</code></pre>
+      <pre id="shader" tabindex="0" aria-label="SDK compute shader excerpt" hidden><code><b>void</b> <em>main</em>() {
+    uint i = gl_GlobalInvocationID.x;
+    <b>if</b> (i &gt;= uint(ubo.n)) <b>return</b>;
+    vec3 v = (vel[i].xyz + (acc[i].xyz * ubo.dt));
+    vel[i] = vec4(v.x, v.y, v.z, vel[i].w);
+}</code></pre>
+      <div class="note">Velocity update · <span id="stage">VisiLang kernel</span></div>
+    </div>
+  </section>
+  <section class="wrap notes" aria-label="About this release">
+    <details>
+      <summary>What does the simulator model?</summary>
+      <p>The Sun, eight planets and the Moon interact through Newtonian gravity. Try halving the Sun’s mass in Gravity lab. The system map compresses distances and enlarges bodies for visibility. Guided travel moves a camera.</p>
+      <p>Mission replays use NASA JPL Horizons data. An Artemis II course change creates a separate prediction. Clouds, terrain and the black hole’s light bending are illustrative. The particle scenes run independently.</p>
+    </details>
+    <details>
+      <summary>Browser requirements and verification</summary>
+      <p>Use a browser with WebGL 2 and floating-point colour buffers (EXT_color_buffer_float). The trailer works independently of WebGL. The <a href="simulator/index.html">standalone simulator</a> includes its own shaders and data.</p>
+      <p>The RC1 simulator passed automated checks in Edge on Windows and Safari on macOS. Gravity results met the numerical tolerances, with 93 of 840 values differing at the bit level. Separate native Metal tests covered gravity, material samples and Orion forces.</p>
+      <p>VisiLang supplies gravity, planetary material functions and the Orion force calculation. JavaScript handles the camera, timing and controls. Handwritten shaders draw the sky, rings and terrain. The live inspector identifies each stage.</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><span><img src="orbit.svg" width="26" height="26" alt="">Relativity <span> / </span> VisiLang</span><a href="#overview">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+<dialog id="guide" aria-labelledby="controls-title">
+  <div class="dialog-bar"><h2 id="controls-title">Simulator controls</h2><button class="circle" aria-label="Close controls"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <h3>Explore</h3>
+  <dl>
+    <dt>Orbit a world</dt><dd>Drag</dd>
+    <dt>Zoom</dt><dd>Scroll or pinch</dd>
+    <dt>Change world</dt><dd>← &nbsp; →</dd>
+    <dt>System map</dt><dd>M</dd>
+    <dt>Pause or resume</dt><dd>Space</dd>
+    <dt>Pipeline inspector</dt><dd>F2</dd>
+  </dl>
+  <h3>Free flight</h3>
+  <dl>
+    <dt>Thrust</dt><dd>W A S D</dd>
+    <dt>Rise or fall</dt><dd>R / F</dd>
+    <dt>Roll</dt><dd>Q / E</dd>
+    <dt>Match velocity</dt><dd>M</dd>
+    <dt>Brake</dt><dd>Space</dd>
+  </dl>
+  <p>Select <strong>Free flight</strong> over a world. On touchscreens, open <strong>Controls</strong> in flight for thrust and roll.</p>
+</dialog>
+<dialog id="trailer" aria-labelledby="movie-title">
+  <div class="dialog-bar"><h2 id="movie-title">Relativity <span>/ Trailer</span></h2><button class="circle" aria-label="Close trailer"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <video controls playsinline preload="none" poster="media/cover.jpg" width="1280" height="720" aria-describedby="description">
+    <source src="media/relativity-720.mp4" type="video/mp4">
+  </video>
+  <div class="movie-info"><details><summary>Video description</summary>
+    <p id="description">Instrumental music accompanies a flight past Saturn, the orbits of the planets and an eclipse on Earth. The camera skims the atmosphere and follows Artemis II past the Moon. The pipeline inspector appears over Jupiter. Three particle systems give way to a glowing disk around a black hole. Saturn returns with the title “Relativity, built with VisiLang”.</p>
+  </details><a href="media/relativity-720.mp4">Open MP4 <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "maxRelativeForceError": 1.562924739078903e-06,
+  "coasts": [
+    {
+      "t": 0,
+      "end": 21600,
+      "positionKm": 6.965355005705864e-07,
+      "velocityKmS": 4.1307466982906334e-11
+    },
+    {
+      "t": 421200,
+      "end": 442800,
+      "positionKm": 2.999821823240322e-08,
+      "velocityKmS": 1.7306419595881666e-12
+    },
+    {
+      "t": 400137,
+      "end": 421737,
+      "positionKm": 1.630103569330276e-08,
+      "velocityKmS": 5.049993833020114e-12
+    },
+    {
+      "t": 200040,
+      "end": 459240,
+      "positionKm": 8.93243746065687e-09,
+      "velocityKmS": 1.8616384670571826e-13
+    }
+  ],
+  "mutationRejected": true
+}
