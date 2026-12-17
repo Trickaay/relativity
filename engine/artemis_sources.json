@@ -1,0 +1,26 @@
+{
+  "orion": {
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-1024%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272026-04-02+02%3A02%27&STOP_TIME=%272026-04-10+23%3A50%27&STEP_SIZE=%272+m%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+    "sha256": "40abe00fc1ee0ca313e20e3f930390614344ac2ef65949e7592917fd69047a42",
+    "name": "Artemis II (spacecraft) (-1024) {source: Artemis_II_merged}",
+    "center": "Earth (399)                     {source: DE441}",
+    "samples": 6415,
+    "minutes": 2
+  },
+  "moon": {
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272026-04-02+02%3A02%27&STOP_TIME=%272026-04-11+05%3A50%27&STEP_SIZE=%2712+m%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+    "sha256": "de8fd669bd9070fcb42724b163df9bc7b1ca0a6a675d5766fbaf1fc75b2f35c8",
+    "name": "Moon (301)                      {source: DE441}",
+    "center": "Earth (399)                     {source: DE441}",
+    "samples": 1100,
+    "minutes": 12
+  },
+  "sun": {
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40399%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272026-04-02+02%3A02%27&STOP_TIME=%272026-04-11+05%3A50%27&STEP_SIZE=%2712+m%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+    "sha256": "b19be6ea6a1634d6ee14e42e79aa9069864d6e3735a08b274c84511c16f23ef8",
+    "name": "Sun (10)                        {source: DE441}",
+    "center": "Earth (399)                     {source: DE441}",
+    "samples": 1100,
+    "minutes": 12
+  }
+}

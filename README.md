@@ -2,7 +2,9 @@
 
 **Explore the Solar System with a live VisiLang gravity simulation.** Follow Earth, orbit Saturn, then change the Sun’s mass to see how ten interacting bodies leave their original paths.
 
-![The moving lunar shadow in a controlled Earth alignment](qualification/exploration/eclipse.png)
+![Artemis II with a simulated 100 m/s velocity change](qualification/reconstruction/branch.png)
+
+**[Take control of Artemis II](ARTEMIS.md)** from a recorded mission state, change three velocity components and compare your coast with both a no-burn prediction and the JPL history. Use **Missions → Artemis II → Take control**. On a phone, choose **Edit**.
 
 ## Run locally
 
@@ -25,6 +27,7 @@ The simulation uses Newtonian dynamics with a fixed quarter-day leapfrog step. P
 
 ## Project guide
 
+- [Static hosting on GitHub Pages](PAGES.md) · [Artemis II results](qualification/reconstruction/RESULTS.md)
 - [Rebuild and verify](BUILD.md) · [Numerical and browser checks](qualification/exploration/RESULTS.md) · [Original checks](qualification/RESULTS.md)
 - [Data and source provenance](PROVENANCE.md)
 - [Earlier SDL3 and pygame Gravity Sandbox](archive/gravity-sandbox/README.md)

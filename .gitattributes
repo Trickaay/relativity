@@ -11,3 +11,4 @@
 /qualification/** text eol=lf
 /qualification/*.png binary
 /qualification/exploration/*.png binary
+/qualification/reconstruction/*.png binary

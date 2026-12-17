@@ -91,18 +91,90 @@ header{gap:3px}header nav{gap:1px}.brand{font-size:16px}#map,#missions,#experime
 }
 @media(max-width:410px){.brand svg{display:none}header button{padding:5px}#about{display:none}}
 @media(max-height:580px){#actions{margin:6px 0}#scene[data-low=true] #details,#scene[data-flight=true] #details{top:50px;transform:none}#scene[data-flight=true] h1{font-size:27px}#trackStatus{max-width:17em}#transport{padding:0;margin:0;gap:4px}#events button{padding:2px 6px}}
+</style><style>
+#take,#fly{background:#efc895;color:#101724;font-weight:600}
+#scene[data-trial=true] :is(#details,#transport,#about,#rail,#missions,#hint,#spaceLow){display:none}
+#scene[data-trial=true] #tray{padding:0}
+#scene[data-trial=true] #space{cursor:grab}
+#pilot{position:absolute;top:90px;bottom:126px;left:3.4%;width:303px;overflow:auto;scrollbar-width:thin;padding:2px 12px 6px 2px;background:linear-gradient(90deg,#030913a1,transparent);text-shadow:0 1px 8px #000}
+#pilot h2{font-size:36px;font-weight:400;letter-spacing:-1.4px;line-height:1.1;margin:5px 0 15px}
+#pilot input,#pilot select,#compare input{accent-color:var(--gold);max-width:100%}
+#pilot input,#pilot select{display:block;width:100%;margin:6px 0}
+#pilot select,#pilot input[type=number]{background:#121c2a;border:1px solid #d4e4fc36;border-radius:7px;color:white;padding:7px}
+#pilot time,#compare time{font:14px Consolas,monospace;color:#ffdeb4;letter-spacing:.2px}
+#pilot label,#pilot p,#experimentNote{color:#cad5e1;font-size:13px;line-height:1.48}
+#pilot .delta{display:grid;grid-template-columns:auto 86px;align-items:center;gap:8px}
+#pilot input[type=number]{font:15px Consolas,monospace;text-align:right;margin:3px 0}
+#pilot .row,#compare .row,#stats{display:flex;align-items:center;gap:8px}
+#pilot .row{justify-content:space-between}
+#pilot small{display:block;font-size:11px;margin-top:12px}
+#pilot #zero,#pilot #now{border:1px solid var(--edge);padding:6px 9px}
+#pilot #fly{flex:1;justify-content:center}#pilot #hours{width:111px}
+#experimentNote{display:block;color:#ffdaae;min-height:19px}
+#stats{position:absolute;right:4%;top:95px;flex-direction:column;align-items:flex-end;text-align:right;text-shadow:0 1px 5px black;pointer-events:none}
+#stats b{font-size:20px;font-weight:470;display:block;line-height:1.5;font-variant-numeric:tabular-nums}
+#stats small{letter-spacing:1px}#stats .alt{color:#71eced}
+#compare{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#030913da 15%,#040912 65%);padding:24px 4% 20px}
+#compare .row{gap:16px;justify-content:center}
+#compare input{flex:1;min-width:60px}
+#compare button{background:#152031;border:1px solid var(--edge)}
+#compare #run{width:74px;justify-content:center;color:#0d1825;background:#72dddf}
+#key{font-size:12px;color:#e1e7ed;margin:0 0 14px}
+#key span:before{content:'';display:inline-block;width:23px;border-top:2px solid var(--gold);vertical-align:middle;margin-right:7px}
+#key span:nth-child(2):before{border-top:2px dashed #e0e6fa}
+#key span:nth-child(3):before{border-color:#6af3f6}
+#elapsed{font:13px Consolas,monospace;color:#bcd2e4}
+#toggleEdit{display:none}
+@media(max-height:760px){#pilot{top:70px;bottom:104px}#pilot h2{font-size:29px;margin-bottom:9px}#pilot p{margin:4px 0}#compare{padding:17px 3% 10px}#key{margin-bottom:6px}}
+@media(max-width:960px),(max-height:600px){
+ #pilot{left:12px;top:65px;bottom:125px;max-width:calc(100% - 24px);padding:14px;background:#07101df7;border:1px solid #39526c;border-radius:14px;z-index:3}
+ #pilot h2{font-size:27px}#scene[data-edit=false] #pilot{display:none}
+ #scene[data-trial=true] #toggleEdit{display:block;background:#e8c392;color:#09101a}
+ #stats{top:68px;right:10px;gap:6px}#stats b{font-size:15px}#stats small{font-size:9px}
+ #compare .row{gap:6px;flex-wrap:wrap}#compare time{font-size:11px}#compare select{max-width:90px}
+ #compare button,#compare select{padding:7px;font-size:12px}#elapsed{display:none}#key{font-size:11px}
+ #compare #run{width:auto}#compare{padding:20px 2% 8px}
+}
+@media(max-width:660px){#take{padding:5px 8px}#transport #events{flex-wrap:wrap}#scene[data-flight=true] #rail{bottom:185px}}
 </style></head><body id="scene">
 <canvas id="space" aria-label="Interactive three-dimensional Solar System"></canvas><canvas id="lines"></canvas>
 <header><div class="brand flex"><svg viewBox="0 0 44 44" fill="none" stroke-width="1.65"><circle cx="22" cy="22" r="13"/><ellipse cx="22" cy="22" rx="22" ry="5" transform="rotate(-36 22 22)"/><circle cx="35" cy="9" r="2.4" fill="#edc795"/></svg>Relativity<span class="tag">Built with VisiLang</span></div>
-<nav><button id="return" hidden>Exit replay</button><button id="missions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="12" ry="5" transform="rotate(-45 12 12)"/><circle cx="5" cy="19" r="2" fill="currentColor"/></svg>Missions</button><button id="map">System map</button><button id="experiment">Gravity lab</button><button id="about" aria-label="How it works"><span>How it works</span></button></nav></header>
+<nav><button id="toggleEdit">Edit</button><button id="return" hidden>Exit replay</button><button id="missions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="12" ry="5" transform="rotate(-45 12 12)"/><circle cx="5" cy="19" r="2" fill="currentColor"/></svg>Missions</button><button id="map">System map</button><button id="experiment">Gravity lab</button><button id="about" aria-label="How it works"><span>How it works</span></button></nav></header>
 <section id="details"><div class="eyebrow" id="type">Solar System</div><h1 id="name">Saturn</h1><div id="class"></div><dl>
 <div><dt id="distanceLabel">Distance to Sun</dt><dd id="range"></dd></div><div><dt id="velocityLabel">Orbital speed</dt><dd id="velocity"></dd></div><div><dt id="radiusLabel">Radius</dt><dd id="radius"></dd></div></dl><div id="actions"><button id="approach">Descend</button><button id="eclipse">Eclipse</button></div><output id="trackStatus" hidden></output></section><div id="spaceLow"></div>
 <nav id="rail"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" title="Recenter camera" aria-label="Recenter camera">⌖</button></nav>
 <div id="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select a world to travel</div>
 <div id="tray"><footer><div id="clock"></div>
 <div class="controls flex"><button id="play">Pause</button><button id="step" title="Pause and advance six hours">+6 h</button><select id="speed" aria-label="Simulation days per second"><option value=".25">6 h / sec</option><option value="1" selected>1 day / sec</option><option value="8">8 days / sec</option><option value="32">32 days / sec</option></select><button id="reset">Reset</button></div>
-<div id="scale"> </div></footer><div id="transport" hidden><button id="replay">Play</button><input type="range" id="scrub" aria-label="Mission time" min="0" step="0.01"><output id="trackStamp"></output><div id="events"><button id="closest">Closest sample</button><button id="shadow">Eclipse</button><button id="ride">Ride along</button></div></div><nav id="worlds" aria-label="Select a body"></nav></div>
-<dialog id="library"><button id="dismiss">Close</button><small>NASA / JPL Horizons</small><h2>Follow a mission</h2><p>Replay a spacecraft encounter with its own clock and sunlight. Your gravity experiment stays paused while you explore.</p><div id="missionList"></div><p>Times use TDB. Positions between two-minute samples are interpolated. The ride frames the illuminated limb. Eclipse faces the Sun with a magnified disc diagram. Choose Half light for a partial view. Camera attitude and surfaces are illustrative.</p></dialog>
+<div id="scale"> </div></footer><div id="transport" hidden><button id="replay">Play</button><input type="range" id="scrub" aria-label="Mission time" min="0" step="0.01"><output id="trackStamp"></output><div id="events"><button id="take" hidden>Take control</button><button id="closest">Closest sample</button><button id="shadow">Eclipse</button><button id="ride">Ride along</button></div></div><nav id="worlds" aria-label="Select a body"></nav></div>
+<div id="flightPanel" hidden>
+<section id="pilot">
+<div class="eyebrow">Mission experiment</div>
+<h2>Artemis II</h2>
+<div class="row"><small>Takeover · TDB</small><button id="now">Replay time</button></div>
+<time id="epoch"></time>
+<input type="range" id="departure" min="0" step="any" aria-label="Takeover time">
+<select id="milestone" aria-label="Mission moment"><option value="">Jump to a moment…</option><option value="0">Early Earth orbit</option><option value="76680">Before lunar injection</option><option value="363480">Outbound flight</option><option value="399480">Lunar approach</option><option value="421200">Lunar pass</option><option value="596280">Homeward flight</option><option value="769680">Last recorded sample</option></select>
+<div class="row"><small>Velocity change · m/s</small><button id="zero">Zero</button></div>
+<label class="delta">Along motion<input type="number" id="tangent" min="-500" max="500" step="any" value="25"></label>
+<label class="delta">Outward in plane<input type="number" id="outward" min="-500" max="500" step="any" value="0"></label>
+<label class="delta">Orbit normal<input type="number" id="normal" min="-500" max="500" step="any" value="0"></label>
+<div class="row"><select id="hours" aria-label="Coast duration"><option value="1">1 hour</option><option value="6" selected>6 hours</option><option value="24">1 day</option><option value="72">3 days</option><option value="240">To end</option></select><button id="fly">Run comparison</button></div>
+<output id="experimentNote" role="status"></output>
+<p>One instantaneous change relative to Earth. Both forecasts coast under gravity alone. Later mission burns and drag are omitted.</p>
+</section>
+<div id="stats">
+<div><small id="frameLabel">Moon frame</small><b id="status"></b></div>
+<div class="alt"><small>Edit vs record</small><b id="difference"></b></div>
+<div><small>Coast vs record</small><b id="drift"></b></div>
+<div><small>Edit vs coast</small><b id="effect"></b></div>
+<div><small>Acceleration · GPU</small><b id="force"></b></div>
+</div>
+<div id="compare">
+<div id="key" class="row"><span>JPL record</span><span>No burn</span><span>Your path</span></div>
+<div class="row"><button id="run">Play</button><input type="range" id="seek" aria-label="Comparison time" min="0" step="any">
+<time id="cursor"></time><output id="elapsed"></output>
+<select id="origin" aria-label="Chart centre"><option value="9">Moon</option><option value="3">Earth</option></select><button id="fit">Fit</button></div></div></div><dialog id="library"><button id="dismiss">Close</button><small>NASA / JPL Horizons</small><h2>Follow a mission</h2><p>Replay a spacecraft encounter with its own clock and sunlight. Your gravity experiment stays paused while you explore.</p><div id="missionList"></div><p>Times use TDB. Positions between two-minute samples are interpolated. In Artemis II, choose Take control to branch from any mission sample. The ride frames the illuminated limb. Eclipse faces the Sun with a magnified disc diagram. Choose Half light for a partial view. Camera attitude and surfaces are illustrative.</p></dialog>
 <dialog id="lab"><button id="cancel">Cancel</button><small>Live experiment</small><h2>Gravity lab</h2>
 <p>Changing solar mass keeps positions and velocities intact. Optionally change one planet’s speed and watch its orbit evolve.</p>
 <label for="mass">Solar mass &nbsp; <output id="readout">1.00 ×</output></label>

@@ -17,3 +17,7 @@ Apache-2.0 is proposed for the new code, subject to owner review. This file does
 ## Mission data
 
 This version adds four [bounded encounter replays](ENCOUNTERS.md) sourced from the [NASA/JPL Horizons API](https://ssd-api.jpl.nasa.gov/doc/horizons.html). The [input inventory](engine/sources.json) records the source solutions and raw response hashes. The browser uses numerical states only. No NASA application code, imagery, artwork, SDK or external simulation engine is included. The ephemeris is separate from the illustrative J2000 initial conditions. No NASA affiliation or endorsement is implied.
+
+## Artemis II reconstruction
+
+The [experiment](ARTEMIS.md) adds three [JPL Horizons response identities](engine/artemis_sources.json) in the Earth-centred frame. The matching [original encounter](ENCOUNTERS.md) remains intact. The new force source and its generated host and GPU implementations are included. A local build can regenerate them without contacting JPL.

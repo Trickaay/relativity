@@ -1,0 +1,81 @@
+{
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 Ti (0x00002182) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "html": "fcda0353f3fb26571f7cea6a4310c315c161c2e6300ce69a60c2940785742bc7",
+  "flights": [
+    {
+      "title": "Artemis II",
+      "matched": 361,
+      "count": 361,
+      "maxError": 6.139893360265002,
+      "dark": 228,
+      "i": 181,
+      "range": 8281.940041423002,
+      "stamp": "2026-04-06 23:02:00 TDB",
+      "full": [
+        7,
+        7
+      ],
+      "partial": [
+        255,
+        7
+      ]
+    },
+    {
+      "title": "Juno",
+      "matched": 121,
+      "count": 121,
+      "maxError": 0.2511781713275989,
+      "dark": -1,
+      "i": 86,
+      "range": 75633.38073648367,
+      "stamp": "2016-08-27 12:52:00 TDB"
+    },
+    {
+      "title": "Cassini",
+      "matched": 241,
+      "count": 241,
+      "maxError": 0.1090335685026743,
+      "dark": 108,
+      "i": 80,
+      "range": 80230.22080713046,
+      "stamp": "2004-07-01 02:40:00 TDB",
+      "full": [
+        7,
+        7
+      ],
+      "partial": [
+        255,
+        7
+      ]
+    },
+    {
+      "title": "Voyager 2",
+      "matched": 301,
+      "count": 301,
+      "maxError": 0.13837851631080642,
+      "dark": 152,
+      "i": 148,
+      "range": 29247.60614870381,
+      "stamp": "1989-08-25 03:56:00 TDB",
+      "full": [
+        7,
+        7
+      ],
+      "partial": [
+        255,
+        7
+      ]
+    }
+  ],
+  "mapAligned": true,
+  "impulse": {
+    "changed": [
+      12,
+      13,
+      14
+    ],
+    "delta": 5.000001464827345,
+    "km": 864105.7588341055
+  },
+  "interaction": "PASS"
+}

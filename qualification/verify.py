@@ -23,7 +23,7 @@ def verify():
     release = read('../RELEASE.json')
     for path, expected in release.items():
         check(hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == expected, path)
-    browser = read('exploration/result.json')
+    browser = read('reconstruction/result.json')
     check(browser['html'] == release['index.html'], 'tested page')
     check(browser['massTest'] and not browser['errors'] and not browser['external'], 'browser')
     generated = read('../engine/generated/build.json')
@@ -53,8 +53,8 @@ def verify():
     peak = max(abs(v['energy'] / year['initial']['energy'] - 1) for v in samples)
     check(peak == year['peak'] == browser['yearPeak'] and peak < .001, 'energy')
     check(all(.95 < v['earth'] < 1.05 and .002 < v['moon'] < .0032 for v in samples), 'range')
-    lighting = read('exploration/lighting.json')
-    play = read('exploration/checks.json')
+    lighting = read('reconstruction/lighting.json')
+    play = read('reconstruction/checks.json')
     check(lighting['html'] == play['html'] == browser['html'], 'candidate')
     check(lighting['lighting'] == play['interaction'] == 'PASS', 'browser tests')
     check(lighting['maxDelta'] < .0001 and lighting['rejected'], 'discs')
@@ -73,7 +73,23 @@ def verify():
         check(row['i'] == mission['nearest'] == ranges.index(min(ranges)), 'closest sample')
         check(abs(row['range'] - min(ranges)) < 1e-7, 'range')
         check(abs(row['maxError'] - src['craft']['midpointMaxKm']) < 1e-7, 'interpolation')
-    print('Verified', len(release), 'build files, gravity, stored lighting and four encounter results')
+    branch = read('reconstruction/results.json')
+    offline = read('reconstruction/offline.json')
+    check(branch['projectPath'] and offline['projectPath'] is False, 'hosting')
+    check(dict(offline, projectPath=True) == branch and branch['html'] == browser['html'], 'replay')
+    check(all(branch[k] for k in ['pass','exact','blind','grazing','last','gap','vacuum']), 'branch')
+    check(branch['body']=='Earth' and abs(branch['surface']-6378.137)<.00001, 'surface')
+    check(branch['zero']['base']==branch['zero']['path'], 'zero impulse')
+    check(branch['100']['base']==branch['-100']['base']==branch['zero']['base'], 'control')
+    check(branch['100']['path']!=branch['-100']['path'], 'opposing impulses')
+    from compare_flight import at, data as mission
+    check(len(mission['orion'])==6415 and len(mission['flags'])==54, 'coverage')
+    for j, v in enumerate(data[0]['orbit']):
+        i=3329+j
+        m=at(mission['moon'], i*120)
+        relative=[a-b for a,b in zip(mission['orion'][i], m)]
+        check(math.dist(v[:3],relative)<.001, 'lunar frame')
+    print('Verified', len(release), 'build files, gravity, lighting, four encounters and takeover receipts')
 
 
 if __name__ == '__main__':

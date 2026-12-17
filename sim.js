@@ -247,6 +247,7 @@ function startMission(m){
  focus=m.id;heading=aim=0
  flight={m,i:m.nearest,ride:false,solar:false,zoom:1,running:false}
  flight.dark=m.orbit.findIndex((v,j)=>readTrack(m,j).eclipse==='Total eclipse')
+ $('take').hidden=m.id!==9
  $('shadow').hidden=flight.dark<0
  if(flight.dark>0){
   let lo=0,hi=flight.dark
@@ -288,7 +289,7 @@ function eclipseDemo(){
  yaw=Math.atan2(source[0],source[2]);pitch=Math.asin(source[1]/mag(source))
  shadow={phase:0,running:true};dirty=true
 }
-function instant(){return flight?readTrack(flight.m,flight.i):null}
+function instant(){return trial?trialInstant():flight?readTrack(flight.m,flight.i):null}
 function lighting(id,axes,state){
  const R=D.radii[id]
  const sun=state?state.star:scale(convert(sub(sim.bodies[0],sim.bodies[id])),D.au)
@@ -309,7 +310,8 @@ function draw(now){
  }
  const [right,up,eye]=axes,view=r=>matrix(axes,convert(r))
  const m=metrics(focus)
- const cx=W*(mobile?.5:mix(.605,.56,atlas)),cy=H*(mobile?.49:.545)
+ const comparison=trial?trialView():null
+ const cx=comparison?.x??W*(mobile?.5:mix(.605,.56,atlas)),cy=comparison?.y??H*(mobile?.49:.545)
  const base=Math.min(W*(mobile?.462:.37),H*(mobile?.276:.321))
  function projection(r){
   const length=mag(r),v=view(r)
@@ -317,10 +319,10 @@ function draw(now){
   return [cx+v[0]*k,cy+v[1]*k,v[2]*k]
  }
  const chart=flight&&!flight.ride
- const f=chart?H*4:flight?.solar?H*1.75:m.f
+ const f=trial?comparison.f:chart?H*4:flight?.solar?H*1.75:m.f
  const markerSize=id=>(id===0?14:Math.max(4,sizes[id]*.26))*dpr*Math.sqrt(mapZoom)
  const mapAltitude=id=>Math.hypot(1,f/markerSize(id))-1
- const h=flight?.ride?mag(state.r)/D.radii[focus]-1:chart?
+ const h=trial?comparison.h:flight?.ride?mag(state.r)/D.radii[focus]-1:chart?
   Math.hypot(1,f/(base*(focus===9?.195:.65)*flight.zoom))-1:logMix(m.home/zoom,mapAltitude(focus),atlas)
  const low=flight||focus===0?0:smooth(Math.log(.95/h)/4)
  const look=flight?.ride?Math.max(0,Math.asin(1/(1+h))-.19):low*(Math.asin(1/(1+h))-.126+aim)
@@ -367,7 +369,7 @@ function draw(now){
    const e=Math.ceil(radius*(id===6?3.6:id===0?5:1.35))+2
    gl.scissor(Math.floor(x-e),Math.floor(y-e),2*e+2,2*e+2)
   }
-  const ang=flight?flight.i*120/86400:sim.steps*D.dt
+  const ang=trial?trial.time/86400:flight?flight.i*120/86400:sim.steps*D.dt
   const uniforms={focal:f,opacityScale:id===focus?1:atlas,angle:(ang*.18+(id===3?.28:id*.7))%TAU,
     auScale:R/D.au,solarRadius:D.radii[0]/R,air:airOn?heights[id]/R:0,
     relief:canLand(id)&&!flight?.ride ? .00019*smooth((.047-(dist-1))/.041):0,
@@ -395,6 +397,7 @@ function draw(now){
   }
   ink.restore()
  }
+ if(trial){chartTrial();return}
  if(chart)drawPath(state)
  if(flight?.solar)drawSolarDetail(state)
  updateInfo(state)
@@ -505,6 +508,7 @@ function pause(on){playing=!on;clock=0;dirty=true}
 const pointers=new Map()
 let drag,dist=0
 function controls(){
+ trialControls()
  D.names.forEach((name,i)=>{
   const b=document.createElement('button')
   b.innerHTML='<span class="face '+name.toLowerCase()+'"><i style="--r:'+sizes[i]+'px;--c:'+colors[i]+'"></i></span>'+name
@@ -518,7 +522,7 @@ function controls(){
  })
  $('missions').onclick=()=>$('library').showModal()
  $('dismiss').onclick=()=>$('library').close()
- $('return').onclick=endMission
+ $('return').onclick=()=>trial?returnToTrack():endMission()
  $('ride').onclick=()=>{flight.ride=!flight.ride;flight.solar=false;dirty=true}
  $('scrub').oninput=e=>{flight.i=+e.target.value;flight.running=false;dirty=true}
  $('closest').onclick=()=>replay(flight.m.nearest)
@@ -590,6 +594,7 @@ function controls(){
  addEventListener('keyup',e=>keys.delete(e.code))
  addEventListener('keydown',e=>{
   if(modal()||e.target.matches('select,input'))return
+  if(trial){if(e.code==='Escape')returnToTrack();if(e.code==='Space'){e.preventDefault();toggleTrial()}return}
   if(e.code==='Space'){e.preventDefault();$(flight?'replay':'play').click()}
   if(flight){if(e.code==='Escape')endMission();return}
   if(e.code==='KeyM')choose(focus,!map)
@@ -612,7 +617,11 @@ function frame(now){
   const elapsed=last?Math.min(.16,(now-last)/1000):0;last=now
   if(!document.hidden&&!modal()){
    motion(now,elapsed)
-   if(flight?.running){
+   if(trial?.running){
+    trial.time=Math.min(trial.end,trial.time+elapsed*(trial.end-trial.start)/22)
+    if(trial.time===trial.end)trial.running=false
+    dirty=true
+   }else if(flight?.running){
     const lastIndex=flight.m.orbit.length-1
     flight.i=Math.min(lastIndex,flight.i+elapsed*lastIndex/65)
     if(flight.i===lastIndex)flight.running=false
