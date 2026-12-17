@@ -1,0 +1,46 @@
+# Relativity gravity sandbox: the physics kernels.
+#
+# These are the only physics that runs. They are compiled by the current
+# VisiLang / Relativity compiler (sdk.compile_source, target "glsl") and then by
+# glslang to SPIR-V for SDL3_GPU on Vulkan. See showcase/build_kernels.py.
+#
+# State layout (one vec4 per body):
+#   bodies[i] = (x, y, z, mass)
+#   vel[i]    = (vx, vy, vz, kind)   kind is colour data, never read by physics
+#   acc[i]    = (ax, ay, az, phi)    phi is the softened potential at body i
+#
+# Integration is kick-drift-kick leapfrog, driven by the host:
+#   kick(dt/2) ; drift(dt) ; accel ; kick(dt/2)
+
+field bodies: vec4[]
+field vel: vec4[]
+field acc: vec4[]
+
+# Direct-sum softened Newtonian gravity (Plummer softening eps2 = eps^2).
+# The j == i term contributes zero force (d = 0), so only phi skips it. Leaving it
+# in and subtracting -g*m_i/eps later would lose the light bodies' potential at a
+# heavy body to float32 rounding against that large self term.
+kernel accel(n: i32, eps2: f32, g: f32):
+    for i in range(n):
+        pi = bodies[i].xyz
+        a = vec3(0.0, 0.0, 0.0)
+        phi = 0.0
+        for j in range(n):
+            d = bodies[j].xyz - pi
+            r2 = dot(d, d) + eps2
+            inv_r = 1.0 / sqrt(r2)
+            gm = g * bodies[j].w
+            a = a + d * (gm * inv_r * inv_r * inv_r)
+            if j != i:
+                phi = phi - gm * inv_r
+        acc[i] = vec4(a.x, a.y, a.z, phi)
+
+kernel kick(n: i32, dt: f32):
+    for i in range(n):
+        v = vel[i].xyz + acc[i].xyz * dt
+        vel[i] = vec4(v.x, v.y, v.z, vel[i].w)
+
+kernel drift(n: i32, dt: f32):
+    for i in range(n):
+        p = bodies[i].xyz + vel[i].xyz * dt
+        bodies[i] = vec4(p.x, p.y, p.z, bodies[i].w)

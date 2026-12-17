@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "stages": {
+    "prime": [
+      {
+        "error": 0.0,
+        "index": 39,
+        "limit": 5e-05,
+        "passed": true
+      },
+      {
+        "error": 0.0,
+        "index": 39,
+        "limit": 5e-06,
+        "passed": true
+      },
+      {
+        "error": 5.988670225953036e-11,
+        "index": 13,
+        "limit": 2e-06,
+        "passed": true
+      }
+    ],
+    "half": [
+      {
+        "error": 0.0,
+        "index": 39,
+        "limit": 5e-05,
+        "passed": true
+      },
+      {
+        "error": 4.5338175401477e-10,
+        "index": 17,
+        "limit": 5e-06,
+        "passed": true
+      },
+      {
+        "error": 5.988670225953036e-11,
+        "index": 13,
+        "limit": 2e-06,
+        "passed": true
+      }
+    ],
+    "drift": [
+      {
+        "error": 5.927391626414646e-07,
+        "index": 32,
+        "limit": 5e-05,
+        "passed": true
+      },
+      {
+        "error": 4.5338175401477e-10,
+        "index": 17,
+        "limit": 5e-06,
+        "passed": true
+      },
+      {
+        "error": 5.988670225953036e-11,
+        "index": 13,
+        "limit": 2e-06,
+        "passed": true
+      }
+    ],
+    "refresh": [
+      {
+        "error": 5.927391626414646e-07,
+        "index": 32,
+        "limit": 5e-05,
+        "passed": true
+      },
+      {
+        "error": 4.5338175401477e-10,
+        "index": 17,
+        "limit": 5e-06,
+        "passed": true
+      },
+      {
+        "error": 1.1531742015284674e-09,
+        "index": 37,
+        "limit": 2e-06,
+        "passed": true
+      }
+    ],
+    "step1": [
+      {
+        "error": 5.927391626414646e-07,
+        "index": 32,
+        "limit": 5e-05,
+        "passed": true
+      },
+      {
+        "error": 7.63443121221119e-10,
+        "index": 36,
+        "limit": 5e-06,
+        "passed": true
+      },
+      {
+        "error": 1.1531742015284674e-09,
+        "index": 37,
+        "limit": 2e-06,
+        "passed": true
+      }
+    ],
+    "step8": [
+      {
+        "error": 4.423023234778611e-06,
+        "index": 32,
+        "limit": 5e-05,
+        "passed": true
+      },
+      {
+        "error": 4.694270021310398e-09,
+        "index": 9,
+        "limit": 5e-06,
+        "passed": true
+      },
+      {
+        "error": 4.614396189403394e-09,
+        "index": 36,
+        "limit": 2e-06,
+        "passed": true
+      }
+    ],
+    "step64": [
+      {
+        "error": 1.4958499235717682e-05,
+        "index": 32,
+        "limit": 5e-05,
+        "passed": true
+      },
+      {
+        "error": 3.0292091321090786e-07,
+        "index": 36,
+        "limit": 5e-06,
+        "passed": true
+      },
+      {
+        "error": 7.322761465245169e-08,
+        "index": 37,
+        "limit": 2e-06,
+        "passed": true
+      }
+    ]
+  }
+}

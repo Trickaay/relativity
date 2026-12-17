@@ -1,0 +1,22 @@
+# Continuous exploration · Windows qualification
+
+Parent dab537141917369bf798ddef6d5021b5cc60acf8. The [page receipt](result.json), [interaction checks](checks.json) and [lighting record](lighting.json) refer to the same HTML. Edge 159.0.4402.55 used WebGL 2 on ANGLE Direct3D 11, NVIDIA GeForce GTX 1660 Ti. All three browser checks completed with external requests blocked. Use [these commands](../../BUILD.md) to repeat them.
+
+## Numerical and rendering checks
+
+- The three gravity programs match the first release byte for byte. All seven comparisons to the CPU reference passed with the original tolerances. New raw states, error summaries and 1,461-step energy samples were byte-identical to [states](../states.json), [errors](../error.json) and [year](../year.json). Peak sampled relative energy drift remained 2.182e-6. No fresh native Vulkan or Metal run was needed for these WebGL results. The previous native scope stays unchanged.
+- Current and pinned compiler Python sources matched after normalizing line endings. Regeneration from the pinned Git archive reproduced both IR files, all four SDK shader files and programs.json. The raw SDK file hash in build.json differs between LF checkout and CRLF archive. The release records the LF input. The generated functions ran through the WebGL fragment adapter. Shader bridge inspection identified the source. The browser supplied the execution evidence.
+- The camera sweeps covered nine destinations, with monotonic approach and ascent at a modelled 60 updates per second. Interactive tests exercised Earth and Moon, movement, return and the map. The floor is 0.00023 radii above rocky reference surfaces and 0.0017 above cloud tops. Procedural relief is bounded by 0.00019 radii. This allows low flight without contact. The test does not establish a sustained frame rate or surveyed topography.
+- A separate one-pixel float framebuffer measured the GLSL disc calculation, the VisiLang inverse-square function at 2 AU (0.25) and density one scale height up (0.36787945). Seven visibility cases used a CPU integral over 50,000 strips. The [first result](first-failure.json) failed the 0.0001 absolute limit with maximum error 0.0033405. Computing the two angular radii with atan and a square root reduced it to 0.00000139. A disabled-occlusion mutation failed. No specific driver instruction is inferred.
+- In unmodified frames, moving the controlled occulter shifted the weighted shadow centre from x 421 through 519 to 618 pixels. The comparison held the camera and live state fixed. Disabling the atmosphere changed 47,596 Earth pixels above the positive RGB-sum threshold of ten. The airless Moon was identical. This checks coupling and movement. It does not calibrate atmospheric radiance.
+- At the initial epoch a requested +5 km/s Earth impulse measured +5.00000146 km/s. Only velocity indices 12–14 changed. After eight steps the two Earth positions differed by 864,106 km. Reset recovered the initial state. The separate solar mass test retained positions and velocities while changing acceleration.
+
+## Encounter evidence and limits
+
+The [encounters](../../ENCOUNTERS.md) are separate from gravity. The browser recovered 1,024 of 1,024 stored spacecraft states at their sample times. All four replay exits matched the initial live time, solar mass and three banks. The Sun diagram was sampled above and below its centre in totality and at a half-disc view on 1200 × 760 and 393 × 852 viewports for Artemis II, Cassini and Voyager 2. Juno did not have an eclipse in its selected interval. The application holds the Artemis II position across the identified two-minute join.
+
+A fresh-context same-model source review identified a map tilt after descent, subpixel outer-planet solar discs and imprecise closest-pass wording. The final version uses blended camera height, a magnified disc inset and “Closest sample”. The review was static. Runtime results came from the browser harness.
+
+The separate evidence ZIP includes the original raw replies under raw/. Run `python -B qualification/check_sources.py /path/to/raw` from the repository. The check compares all vectors, timestamps, frame, units and raw identities. Future Horizons queries can use revised solutions or different headers. Retain those as new inputs.
+
+[Earth eclipse](eclipse.png) · [Low Earth pass](lowEarth.png) · [Artemis II](contact0.png) · [Voyager 2](ride3.png) · [Mobile eclipse](mobileContact3.png)

@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Artemis II",
+    "craft": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-1024%27&CENTER=%27500%40301%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272026-04-06+17%3A00%27&STOP_TIME=%272026-04-07+05%3A00%27&STEP_SIZE=%272+m%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sha256": "eb44b976ac4310d03a1f6eb15d8df13861d60f30ffbec25de3a407ab363f5f04",
+      "target": "Artemis II (spacecraft) (-1024) {source: Artemis_II_merged}",
+      "center": "Moon (301)                      {source: DE441}",
+      "samples": 361,
+      "minutes": 2,
+      "midpointMaxKm": 6.139893360265002
+    },
+    "sun": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40301%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272026-04-06+17%3A00%27&STOP_TIME=%272026-04-07+05%3A00%27&STEP_SIZE=%2730+m%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sha256": "2c3ce546cebb06662b1e9eb5b0e4c055e54c815c7d7c3d7fdc707157cf87a2c1",
+      "target": "Sun (10)                        {source: DE441}",
+      "center": "Moon (301)                      {source: DE441}",
+      "samples": 25,
+      "minutes": 30,
+      "midpointMaxKm": 5.450345041058602e-06
+    }
+  },
+  {
+    "title": "Juno",
+    "craft": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-61%27&CENTER=%27500%40599%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272016-08-27+10%3A00%27&STOP_TIME=%272016-08-27+14%3A00%27&STEP_SIZE=%272+m%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sha256": "d0801c5fdc33c17472d974e27ee60bd1f78eae3a7161555fdf0e077e3da9123e",
+      "target": "Juno (spacecraft) (-61)         {source: Juno_merged}",
+      "center": "Jupiter (599)                   {source: Juno_merged}",
+      "samples": 121,
+      "minutes": 2,
+      "midpointMaxKm": 0.25117817132760023
+    },
+    "sun": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40599%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272016-08-27+10%3A00%27&STOP_TIME=%272016-08-27+14%3A00%27&STEP_SIZE=%2730+m%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sha256": "0fda97c2b23c53274fb4c54c6851cae92d32ff1362aa62d9652b7f97a3881e79",
+      "target": "Sun (10)                        {source: DE441}",
+      "center": "Jupiter (599)                   {source: jup365_merged}",
+      "samples": 9,
+      "minutes": 30,
+      "midpointMaxKm": 2.60955085714348e-05
+    }
+  },
+  {
+    "title": "Cassini",
+    "craft": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-82%27&CENTER=%27500%40699%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272004-07-01+00%3A00%27&STOP_TIME=%272004-07-01+08%3A00%27&STEP_SIZE=%272+m%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sha256": "5dd4b07ac8d0e69eeccacdb5fd2cb15682657303ca47588b165da2c85fd96600",
+      "target": "Cassini (spacecraft) (-82)      {source: cassini_merge}",
+      "center": "Saturn (699)                    {source: cassini_merge}",
+      "samples": 241,
+      "minutes": 2,
+      "midpointMaxKm": 0.10903356850267429
+    },
+    "sun": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40699%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272004-07-01+00%3A00%27&STOP_TIME=%272004-07-01+08%3A00%27&STEP_SIZE=%2730+m%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sha256": "d4341030d62baf951d3f74fa840de0ab7f9515193a2568a3be10caa131983a54",
+      "target": "Sun (10)                        {source: DE441}",
+      "center": "Saturn (699)                    {source: sat441l}",
+      "samples": 17,
+      "minutes": 30,
+      "midpointMaxKm": 1.1689938549013967e-06
+    }
+  },
+  {
+    "title": "Voyager 2",
+    "craft": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27-32%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-24+23%3A00%27&STOP_TIME=%271989-08-25+09%3A00%27&STEP_SIZE=%272+m%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sha256": "570df6de06c970a93c6b74b12186e60e21cac82eb7977412b8910cd74d4a8209",
+      "target": "Voyager 2 (spacecraft) (-32)    {source: Voyager_2_ST+refit2022_m}",
+      "center": "Neptune (899)                   {source: nep098_merged}",
+      "samples": 301,
+      "minutes": 2,
+      "midpointMaxKm": 0.13837851631069958
+    },
+    "sun": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2710%27&CENTER=%27500%40899%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%271989-08-24+23%3A00%27&STOP_TIME=%271989-08-25+09%3A00%27&STEP_SIZE=%2730+m%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sha256": "f144a58d58a0104872d7c6e21d71ab44d34c1f756307d0818a8905927c81c67f",
+      "target": "Sun (10)                        {source: DE441}",
+      "center": "Neptune (899)                   {source: nep098_merged}",
+      "samples": 21,
+      "minutes": 30,
+      "midpointMaxKm": 2.0509541671377722e-06
+    }
+  }
+]
