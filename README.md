@@ -1,6 +1,6 @@
 # Relativity
 
-**Explore the Solar System with a live VisiLang gravity simulation.** Follow Earth, orbit Saturn, then change the Sun’s mass to see how ten interacting bodies leave their original paths.
+**Relativity is a live, interactive Solar System — a real-time gravity simulator whose physics is written in VisiLang and runs on your GPU.** Explore it: follow Earth, orbit Saturn, then change the Sun’s mass to see how ten interacting bodies leave their original paths.
 
 ![Free flight above Saturn with the live graphics inspector](qualification/release/flight.png)
 
@@ -65,4 +65,8 @@ The simulation uses Newtonian dynamics with a fixed quarter-day leapfrog step. P
 - [Data and source provenance](PROVENANCE.md)
 - [Earlier SDL3 and pygame Gravity Sandbox](archive/gravity-sandbox/README.md)
 
-The launch candidate is self-contained. Only the generated index.html is needed for a static demo. Publication and the project's distribution licence remain pending.
+The launch candidate is self-contained: only the generated index.html is needed for a static demo. The project is now public; a formal distribution licence is still to be finalised.
+
+## Acknowledgements
+
+Built in partnership with Claude — a peer for rapid-fire feedback and pattern recognition, and a steady insistence on provenance over silent assumptions. The work and its direction are my own.
